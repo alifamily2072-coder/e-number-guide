@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7f2">
+<title>E-Number Guide | دليل أرقام E</title>
+<style>
+:root{--bg:#f5f7f2;--paper:#fff;--ink:#202b25;--muted:#6e7b72;--green:#315b48;--mint:#e7efe8;--line:#e3e9e2;--gold:#c49b55;--shadow:0 16px 45px #253b2b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{padding:22px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);background:#ffffffc9}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-weight:bold;letter-spacing:-1px}.brand strong{display:block;font-size:16px;letter-spacing:.4px}.brand small{color:var(--muted);font-size:11px}
+button,.lang{border:1px solid var(--line);background:white;border-radius:12px;padding:9px 13px;color:var(--green);font-weight:700;cursor:pointer}
+main{max-width:1050px;margin:0 auto;padding:44px 20px 70px}.hero{text-align:center;max-width:730px;margin:0 auto 30px}.eyebrow{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:1.6px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.25;margin:10px 0 12px}.hero p{color:var(--muted);margin:0 auto;max-width:610px}
+.searchbox{max-width:700px;margin:28px auto 12px;background:white;border:1px solid var(--line);padding:8px;border-radius:18px;display:flex;gap:8px;box-shadow:var(--shadow)}.searchbox input{flex:1;min-width:0;border:0;outline:0;padding:13px 15px;font-size:17px;background:transparent;color:var(--ink)}.searchbox button{background:var(--green);color:white;border:0;padding:0 25px}
+.hint{text-align:center;color:var(--muted);font-size:12px;margin-bottom:30px}
+.quick{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 34px}.quick button{font-size:12px;padding:5px 12px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow);max-width:850px;margin:0 auto}
+.empty{text-align:center;padding:32px 12px;color:var(--muted)}.empty .symbol{font-size:35px;color:var(--gold)}
+.result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:20px}.code{font-size:35px;line-height:1.2;color:var(--green);font-weight:800;direction:ltr;text-align:right}.name{font-size:21px;font-weight:bold;margin-top:5px}.latin{color:var(--muted);font-size:14px;direction:ltr;text-align:right}.pill{display:inline-block;background:var(--mint);color:var(--green);padding:5px 12px;border-radius:30px;font-size:12px;font-weight:bold;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.info{background:#f8faf7;border:1px solid var(--line);border-radius:14px;padding:14px}.info b{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.info span{font-size:14px}
+.wide{grid-column:1/-1}.note{margin-top:18px;padding:14px 16px;background:#fbf6eb;border:1px solid #eee3cc;border-radius:14px;font-size:13px;color:#685638}
+.section-title{max-width:850px;margin:36px auto 12px;font-size:16px}.chips{max-width:850px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.chip{background:white;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center;cursor:pointer}.chip b{display:block;color:var(--green);direction:ltr}.chip small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--muted);font-size:12px}footer a{color:var(--green)}
+.hidden{display:none!important}
+@media(max-width:600px){header{padding:15px 17px}.hero{margin-bottom:22px}.searchbox button{padding:0 15px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.chips{grid-template-columns:repeat(2,1fr)}.result-head{flex-direction:column}.pill{align-self:flex-start}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">E</div><div><strong>E-NUMBER GUIDE</strong><small>Food additives • دليل المواد المضافة</small></div></div>
+ <button class="lang" id="langBtn" type="button">English</button>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow" id="eyebrow">دليل مبسّط للمواد المضافة إلى الأغذية</div>
+  <h1 id="headline">ما الذي يعنيه رقم E على ملصق الطعام؟</h1>
+  <p id="intro">اكتب رقم المادة أو اسمها لمعرفة وظيفتها ومصدرها وأهم المعلومات المتاحة عنها.</p>
+ </section>
+ <div class="searchbox">
+  <input id="query" type="search" placeholder="جرّب E100 أو Curcumin أو الكركمين" autocomplete="off">
+  <button id="searchBtn" type="button">ابحث</button>
+ </div>
+ <div class="hint" id="hint">يمكنك البحث بالرقم أو الاسم العربي أو الإنجليزي.</div>
+ <div class="quick" id="quick">
+  <button data-code="E100">E100</button><button data-code="E202">E202</button><button data-code="E300">E300</button><button data-code="E330">E330</button><button data-code="E621">E621</button>
+ </div>
+ <section class="panel" id="panel" aria-live="polite">
+  <div class="empty"><div class="symbol">⌕</div><b id="emptyTitle">ابدأ بالبحث عن رقم E</b><div id="emptyText">ستظهر معلومات المادة هنا.</div></div>
+ </section>
+ <h2 class="section-title" id="popularTitle">مواد شائعة — اضغط لعرض التفاصيل</h2>
+ <div class="chips" id="popular"></div>
+</main>
+<footer>
+ <div id="footerText">هذا الموقع مرجع تعريفي أولي وليس بديلاً عن الجهات الرقابية أو الاستشارة الطبية.</div>
+ <p><a href="https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en" target="_blank" rel="noopener">قاعدة بيانات المفوضية الأوروبية للمواد المضافة</a> · <a href="https://www.efsa.europa.eu/en/topics/topic/food-additives" target="_blank" rel="noopener">EFSA</a></p>
+ <small>© E-Number Guide</small>
+</footer>
+<script>
+const items = [
+{code:"E100",en:"Curcumin",ar:"الكركمين",func:"Colour — gives foods a yellow to orange colour.",funcAr:"ملوّن غذائي يمنح بعض الأغذية لوناً أصفر إلى برتقالي.",source:"Natural: obtained from turmeric (Curcuma longa).",sourceAr:"طبيعي: يُستخلص من الكركم.",uses:"Some sauces, seasonings, confectionery and other permitted foods.",usesAr:"بعض الصلصات والتوابل والحلويات وأغذية أخرى وفق شروط الاستخدام.",health:"An authorised colour in some jurisdictions. The permitted foods and use levels depend on local rules; do not infer safety from the code alone.",healthAr:"ملوّن مصرح به في بعض الأنظمة. تختلف الأغذية المسموح بها والكميات حسب القوانين المحلية؛ ولا يكفي الرقم وحده للحكم على السلامة.",group:"Colours",groupAr:"ملوّنات"},
+{code:"E101",en:"Riboflavin (Vitamin B2)",ar:"الريبوفلافين (فيتامين B2)",func:"Colour; it can also be used to restore or provide a yellow colour.",funcAr:"ملوّن غذائي، وقد يُستخدم لإعطاء اللون الأصفر أو استعادته.",source:"Vitamin compound; may be produced by fermentation or other industrial processes.",sourceAr:"مركّب فيتاميني؛ وقد يُنتج بالتخمير أو بعمليات صناعية أخرى.",uses:"Selected dairy products, cereals and other foods where permitted.",usesAr:"بعض منتجات الألبان والحبوب وأغذية أخرى حسب السماح التنظيمي.",health:"Riboflavin is vitamin B2, but its presence as an additive does not make a food a meaningful vitamin source.",healthAr:"الريبوفلافين هو فيتامين B2، لكن وجوده كمضاف لا يعني أن الغذاء مصدر مهم للفيتامين.",group:"Colours",groupAr:"ملوّنات"},
+{code:"E120",en:"Carmine / Cochineal",ar:"الكارمين / القرمز",func:"Red food colour.",funcAr:"ملوّن غذائي أحمر.",source:"Animal-derived: produced from cochineal insects.",sourceAr:"مصدره حيواني: يُنتج من حشرة القرمز.",uses:"Some confectionery, desserts, drinks and other foods where permitted.",usesAr:"بعض الحلويات والحلويات الهلامية والمشروبات وأغذية أخرى حسب السماح.",health:"People with relevant sensitivities should check labels. It is not suitable for people avoiding animal-derived ingredients.",healthAr:"ينبغي لمن لديهم تحسس ذو صلة مراجعة الملصق. ولا يناسب من يتجنبون المكونات ذات المصدر الحيواني.",group:"Colours",groupAr:"ملوّنات"},
+{code:"E160a",en:"Carotenes",ar:"الكاروتينات",func:"Yellow to orange food colours.",funcAr:"ملوّنات غذائية بدرجات الأصفر والبرتقالي.",source:"Can be obtained from natural sources or produced for food use.",sourceAr:"يمكن الحصول عليها من مصادر طبيعية أو إنتاجها للاستخدام الغذائي.",uses:"Margarine, cheese, desserts and other foods where permitted.",usesAr:"السمن النباتي وبعض أنواع الجبن والحلويات وأغذية أخرى حسب السماح.",health:"The exact identity and permitted use depend on the specific carotene preparation and local regulations.",healthAr:"تعتمد التفاصيل وشروط الاستخدام على نوع مستحضر الكاروتين والقوانين المحلية.",group:"Colours",groupAr:"ملوّنات"},
+{code:"E200",en:"Sorbic acid",ar:"حمض السوربيك",func:"Preservative; helps limit the growth of yeasts and moulds.",funcAr:"مادة حافظة تساعد على الحد من نمو الخمائر والعفن.",source:"May occur naturally in some plants; commercial food-grade material is manufactured.",sourceAr:"قد يوجد طبيعياً في بعض النباتات، كما يُنتج تجارياً بدرجة غذائية.",uses:"Some cheese, bakery products, sauces and other foods where permitted.",usesAr:"بعض أنواع الجبن والمخبوزات والصلصات وأغذية أخرى حسب السماح.",health:"Use is subject to food-category limits and regulations. Check the rules that apply in your country.",healthAr:"يخضع استخدامه لحدود خاصة بكل فئة غذائية وللتشريعات المعمول بها. تحقّق من القواعد في بلدك.",group:"Preservatives",groupAr:"مواد حافظة"},
+{code:"E202",en:"Potassium sorbate",ar:"سوربات البوتاسيوم",func:"Preservative; inhibits yeasts and moulds in suitable foods.",funcAr:"مادة حافظة تحدّ من نمو الخمائر والعفن في أغذية مناسبة.",source:"Manufactured potassium salt of sorbic acid.",sourceAr:"ملح البوتاسيوم لحمض السوربيك ويُحضّر صناعياً.",uses:"Some cheeses, sauces, drinks and bakery products where permitted.",usesAr:"بعض أنواع الجبن والصلصات والمشروبات والمخبوزات حسب السماح.",health:"Permitted uses and maximum levels vary by food category and jurisdiction.",healthAr:"تختلف الاستخدامات المسموح بها والحدود القصوى بحسب نوع الغذاء والتشريعات.",group:"Preservatives",groupAr:"مواد حافظة"},
+{code:"E300",en:"Ascorbic acid (Vitamin C)",ar:"حمض الأسكوربيك (فيتامين C)",func:"Antioxidant; helps slow oxidation and protect food quality.",funcAr:"مضاد أكسدة يساعد على إبطاء الأكسدة والمحافظة على جودة الغذاء.",source:"Vitamin C; can be obtained from different sources or manufactured.",sourceAr:"هو فيتامين C، ويمكن الحصول عليه من مصادر مختلفة أو إنتاجه صناعياً.",uses:"Fruit products, drinks, meat preparations and other foods where permitted.",usesAr:"منتجات الفاكهة والمشروبات وبعض مستحضرات اللحوم وأغذية أخرى حسب السماح.",health:"It is vitamin C, but the amount used as an additive varies and should not be treated as a nutrition claim.",healthAr:"هو فيتامين C، لكن كميته كمضاف تختلف ولا ينبغي اعتبار وجوده ادعاءً غذائياً بحد ذاته.",group:"Antioxidants",groupAr:"مضادات أكسدة"},
+{code:"E322",en:"Lecithins",ar:"الليسيثينات",func:"Emulsifier; helps water and oil mix and remain evenly dispersed.",funcAr:"مستحلب يساعد على امتزاج الماء والزيت وتوزيعهما بصورة متجانسة.",source:"Can come from soy, sunflower, eggs or other sources.",sourceAr:"قد يكون مصدره الصويا أو دوار الشمس أو البيض أو مصادر أخرى.",uses:"Chocolate, baked goods, spreads and other foods.",usesAr:"الشوكولاتة والمخبوزات والدهنات وأغذية أخرى.",health:"Check the ingredient source if you have an allergy or avoid a particular source; the label may identify it.",healthAr:"تحقق من مصدره عند وجود حساسية أو تجنب مصدر معين؛ فقد يوضحه الملصق الغذائي.",group:"Emulsifiers",groupAr:"مستحلبات"},
+{code:"E330",en:"Citric acid",ar:"حمض الستريك (الليمونيك)",func:"Acidity regulator; provides acidity and can support preservation.",funcAr:"منظّم حموضة يمنح مذاقاً حامضياً وقد يساعد في الحفظ.",source:"Occurs naturally in citrus fruits; food-grade material is commonly produced by fermentation.",sourceAr:"يوجد طبيعياً في الحمضيات، ويُنتج غذائياً غالباً بعمليات التخمير.",uses:"Drinks, sweets, jams, canned foods and many other products.",usesAr:"المشروبات والحلويات والمربيات والمعلبات ومنتجات كثيرة أخرى.",health:"A common acidity regulator. Its presence alone does not indicate that a food is harmful or beneficial.",healthAr:"منظّم حموضة شائع. وجوده وحده لا يدل على أن الغذاء ضار أو مفيد.",group:"Acidity regulators",groupAr:"منظّمات حموضة"},
+{code:"E406",en:"Agar",ar:"الأغار (الآغار)",func:"Gelling agent and thickener.",funcAr:"مادة مكوّنة للهلام ومغلّظة للقوام.",source:"Obtained from certain red seaweeds.",sourceAr:"يُستخلص من أنواع معينة من الطحالب البحرية الحمراء.",uses:"Jellies, desserts, confectionery and some plant-based foods.",usesAr:"الهلاميات والحلويات وبعض الأغذية النباتية.",health:"A seaweed-derived ingredient; suitability depends on the person and the product, as with other food ingredients.",healthAr:"مكوّن مستخلص من الطحالب؛ وتعتمد ملاءمته على الشخص والمنتج كما هو الحال مع بقية المكونات.",group:"Thickeners & gelling agents",groupAr:"مغلّظات ومكوّنات هلامية"},
+{code:"E407",en:"Carrageenan",ar:"الكاراجينان",func:"Thickener, stabiliser and gelling agent.",funcAr:"مغلّظ ومثبّت ومكوّن للهلام.",source:"Extracted from certain red seaweeds.",sourceAr:"يُستخلص من أنواع معينة من الطحالب البحرية الحمراء.",uses:"Some dairy alternatives, desserts, sauces and processed foods.",usesAr:"بعض بدائل الألبان والحلويات والصلصات والأغذية المصنّعة.",health:"Regulatory assessments distinguish food-grade carrageenan from other related substances. Follow authoritative assessments and local rules rather than social-media claims.",healthAr:"تُميّز التقييمات التنظيمية بين الكاراجينان الغذائي ومواد أخرى مرتبطة به. اعتمد على التقييمات العلمية والقوانين بدلاً من ادعاءات التواصل الاجتماعي.",group:"Thickeners & gelling agents",groupAr:"مغلّظات ومكوّنات هلامية"},
+{code:"E410",en:"Locust bean gum",ar:"صمغ الخروب",func:"Thickener and stabiliser.",funcAr:"مغلّظ ومثبّت للقوام.",source:"Obtained from seeds of the carob tree.",sourceAr:"يُستخلص من بذور شجرة الخروب.",uses:"Ice cream, sauces, desserts and other foods.",usesAr:"المثلجات والصلصات والحلويات وأغذية أخرى.",health:"A plant-derived gum. Permitted uses depend on food category and applicable regulations.",healthAr:"صمغ ذو مصدر نباتي. تخضع استخداماته المسموح بها لفئة الغذاء والتشريعات.",group:"Thickeners & stabilisers",groupAr:"مغلّظات ومثبّتات"},
+{code:"E412",en:"Guar gum",ar:"صمغ الغوار",func:"Thickener and stabiliser.",funcAr:"مغلّظ ومثبّت للقوام.",source:"Obtained from guar beans.",sourceAr:"يُستخلص من بذور نبات الغوار.",uses:"Sauces, bakery products, ice cream and other foods.",usesAr:"الصلصات والمخبوزات والمثلجات وأغذية أخرى.",health:"A plant-derived thickener. The amount and permitted food uses are regulated.",healthAr:"مغلّظ ذو مصدر نباتي، وتخضع كميته والأغذية المسموح باستخدامه فيها للتنظيم.",group:"Thickeners & stabilisers",groupAr:"مغلّظات ومثبّتات"},
+{code:"E415",en:"Xanthan gum",ar:"صمغ الزانثان",func:"Thickener and stabiliser.",funcAr:"مغلّظ ومثبّت للقوام.",source:"Produced by fermentation using microorganisms, then processed for food use.",sourceAr:"يُنتج بالتخمير باستخدام كائنات دقيقة ثم يُعالج للاستخدام الغذائي.",uses:"Salad dressings, sauces, gluten-free baked goods and other foods.",usesAr:"صلصات السلطات والصلصات والمخبوزات الخالية من الغلوتين وأغذية أخرى.",health:"A widely used food thickener. Individual tolerance can vary; regulatory conditions still apply.",healthAr:"مغلّظ غذائي واسع الاستخدام. قد تختلف قابلية التحمل بين الأشخاص، وتبقى شروط التنظيم واجبة.",group:"Thickeners & stabilisers",groupAr:"مغلّظات ومثبّتات"},
+{code:"E440",en:"Pectins",ar:"البكتين",func:"Gelling agent, thickener and stabiliser.",funcAr:"مكوّن للهلام ومغلّظ ومثبّت.",source:"Occurs in plant cell walls, especially in fruit.",sourceAr:"يوجد في جدران الخلايا النباتية، وخاصة الفواكه.",uses:"Jams, jellies, fruit preparations and desserts.",usesAr:"المربيات والهلاميات وتحضيرات الفاكهة والحلويات.",health:"A plant-derived ingredient commonly used to create gel texture; use conditions depend on regulations.",healthAr:"مكوّن نباتي يُستخدم عادة لتكوين قوام هلامي؛ وتخضع شروط استخدامه للتشريعات.",group:"Thickeners & gelling agents",groupAr:"مغلّظات ومكوّنات هلامية"},
+{code:"E500",en:"Sodium carbonates",ar:"كربونات الصوديوم",func:"Raising agent and acidity regulator.",funcAr:"عامل رافع للعجين ومنظّم للحموضة.",source:"Mineral salts manufactured or purified for food use.",sourceAr:"أملاح معدنية تُحضّر أو تُنقّى للاستخدام الغذائي.",uses:"Baked goods and other foods where permitted.",usesAr:"المخبوزات وأغذية أخرى حسب السماح التنظيمي.",health:"This group includes different sodium carbonate forms. Check the specific ingredient and food-category rules.",healthAr:"تضم هذه المجموعة أشكالاً مختلفة من كربونات الصوديوم. تحقق من المكوّن المحدد وشروط فئة الغذاء.",group:"Raising agents & acidity regulators",groupAr:"عوامل رافعة ومنظّمات حموضة"},
+{code:"E621",en:"Monosodium glutamate (MSG)",ar:"غلوتامات أحادي الصوديوم",func:"Flavour enhancer; provides umami taste.",funcAr:"معزّز نكهة يضيف مذاق أومامي.",source:"Sodium salt of glutamic acid; commonly produced by fermentation.",sourceAr:"ملح الصوديوم لحمض الغلوتاميك، ويُنتج غالباً بالتخمير.",uses:"Seasoning mixes, soups, snacks and other savoury foods.",usesAr:"خلطات التوابل والشوربات والوجبات الخفيفة المالحة وأغذية أخرى.",health:"Safety evaluations by food authorities assess its use under specified conditions. Some people report sensitivity; a code alone cannot predict an individual's response.",healthAr:"تقيّم الجهات المختصة سلامة استخدامه ضمن شروط محددة. ويذكر بعض الأشخاص وجود حساسية فردية؛ ولا يمكن للرقم وحده التنبؤ باستجابة كل شخص.",group:"Flavour enhancers",groupAr:"معزّزات نكهة"}
+];
+let english=false;
+const $=id=>document.getElementById(id);
+function normal(s){return String(s||"").toLowerCase().replace(/\s+/g,"").replace(/[ـ\-]/g,"")}
+function t(ar,en){return english?en:ar}
+function render(item){
+ if(!item){$("panel").innerHTML=`<div class="empty"><div class="symbol">?</div><b>${english?"No matching additive found":"لم نعثر على مادة مطابقة"}</b><div>${english?"Try a code such as E300 or search by name.":"جرّب رقماً مثل E300 أو ابحث باسم المادة."}</div></div>`;return}
+ const fields=[
+  [t("الوظيفة","Function"),t(item.funcAr,item.func)],
+  [t("المصدر","Source"),t(item.sourceAr,item.source)],
+  [t("أين يُستخدم؟","Typical uses"),t(item.usesAr,item.uses)],
+  [t("معلومات السلامة","Safety information"),t(item.healthAr,item.health)]
+ ];
+ $("panel").innerHTML=`<div class="result-head"><div><div class="code">${item.code}</div><div class="name">${t(item.ar,item.en)}</div><div class="latin">${english?item.ar:item.en}</div></div><span class="pill">${t(item.groupAr,item.group)}</span></div><div class="grid">${fields.map((f,i)=>`<div class="info ${i===3?'wide':''}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")}</div><div class="note">${english?"Important: E-number approval and permitted uses differ by country and food category. This entry is educational, not a personal medical assessment.":"تنبيه: يختلف السماح باستخدام أرقام E وشروطها بين البلدان وفئات الأغذية. هذه المعلومات للتثقيف وليست تقييماً طبياً شخصياً."}</div>`;
+}
+function search(q){let s=normal(q);if(!s)return;let found=items.find(x=>normal(x.code)===s)||items.find(x=>[x.en,x.ar].some(n=>normal(n).includes(s)||s.includes(normal(n))));render(found)}
+$("searchBtn").addEventListener("click",()=>search($("query").value));
+$("query").addEventListener("keydown",e=>{if(e.key==="Enter")search($("query").value)});
+document.querySelectorAll("[data-code]").forEach(b=>b.addEventListener("click",()=>{$("query").value=b.dataset.code;search(b.dataset.code)}));
+function popular(){ $("popular").innerHTML=items.slice(0,16).map(x=>`<button class="chip" data-code="${x.code}"><b>${x.code}</b><small>${t(x.ar,x.en)}</small></button>`).join("");document.querySelectorAll("#popular [data-code]").forEach(b=>b.addEventListener("click",()=>{$("query").value=b.dataset.code;search(b.dataset.code);window.scrollTo({top:240,behavior:"smooth"})}));}
+function language(){
+ document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";
+ $("langBtn").textContent=english?"العربية":"English";
+ $("eyebrow").textContent=t("دليل مبسّط للمواد المضافة إلى الأغذية","A simple guide to food additives");
+ $("headline").textContent=t("ما الذي يعنيه رقم E على ملصق الطعام؟","What does an E-number on a food label mean?");
+ $("intro").textContent=t("اكتب رقم المادة أو اسمها لمعرفة وظيفتها ومصدرها وأهم المعلومات المتاحة عنها.","Search an additive by its code or name to learn its function, source and key information.");
+ $("query").placeholder=t("جرّب E100 أو Curcumin أو الكركمين","Try E100, Curcumin or a name");
+ $("searchBtn").textContent=t("ابحث","Search");$("hint").textContent=t("يمكنك البحث بالرقم أو الاسم العربي أو الإنجليزي.","Search by code, Arabic name or English name.");
+ $("emptyTitle").textContent=t("ابدأ بالبحث عن رقم E","Search for an E-number");$("emptyText").textContent=t("ستظهر معلومات المادة هنا.","Additive information will appear here.");
+ $("popularTitle").textContent=t("مواد شائعة — اضغط لعرض التفاصيل","Common additives — select to view details");
+ $("footerText").textContent=t("هذا الموقع مرجع تعريفي أولي وليس بديلاً عن الجهات الرقابية أو الاستشارة الطبية.","This is an introductory reference, not a substitute for regulatory authorities or medical advice.");
+ popular();if($("query").value)search($("query").value);
+}
+$("langBtn").addEventListener("click",()=>{english=!english;language()});
+popular();
+</script>
+</body>
+</html>
