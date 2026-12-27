@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الموسوعة الغذائية الشاملة | Food Encyclopedia</title>
+<title>الموسوعة الغذائية الشاملة | Food Encyclopedia v5.0</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--primary:#2e7d32;--primary-light:#e8f5e9;--secondary:#1565c0;--secondary-light:#e3f2fd;--dark:#1b1b1b;--gray:#6b7280;--border:#d1d5db;--bg:#f8fafc;--card:#fff;--radius:14px;--shadow:0 4px 20px rgba(0,0,0,.06)}
+:root{--primary:#2e7d32;--primary-light:#e8f5e9;--secondary:#1565c0;--secondary-light:#e3f2fd;--safe:#2e7d32;--caution:#e65100;--avoid:#c62828;--dark:#1b1b1b;--gray:#6b7280;--border:#d1d5db;--bg:#f8fafc;--card:#fff;--radius:14px;--shadow:0 4px 20px rgba(0,0,0,.06)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--dark);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
 header{background:linear-gradient(135deg,var(--primary) 0%,#1b5e20 100%);color:#fff;padding:2rem 1rem 2.5rem;text-align:center}
@@ -23,8 +23,13 @@ header p{font-size:.95rem;opacity:.85}
 .form-row .form-group{flex:1;min-width:140px}
 input[type=text],input[type=number],select{width:100%;padding:.8rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-family:'Cairo',sans-serif;font-size:.95rem;background:#fff}
 input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(46,125,50,.12)}
-.search-btn{width:100%;padding:1rem;background:var(--primary);color:#fff;border:none;border-radius:10px;font-family:'Cairo',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:background .2s;margin-top:.5rem}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.5rem}
+.search-btn{flex:1;min-width:140px;padding:1rem;background:var(--primary);color:#fff;border:none;border-radius:10px;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:background .2s}
 .search-btn:hover{background:#1b5e20}
+.search-btn.secondary{background:var(--secondary)}
+.search-btn.secondary:hover{background:#0d47a1}
+.search-btn.light{background:#fff;color:var(--primary);border:2px solid var(--primary)}
+.search-btn.light:hover{background:var(--primary-light)}
 .results-section{max-width:950px;margin:0 auto 3rem;padding:0 1rem;flex:1}
 .result-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.8rem;margin-bottom:1.5rem;border-right:5px solid var(--primary);animation:fadeIn .35s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -39,13 +44,26 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 .e-result .e-code{display:inline-block;background:var(--secondary);color:#fff;padding:.25rem .9rem;border-radius:8px;font-weight:700;font-size:1.1rem;margin-bottom:.6rem}
 .e-result .e-name{font-size:1.2rem;font-weight:700;margin-bottom:.4rem}
 .e-result .e-function{display:inline-block;background:var(--secondary-light);color:var(--secondary);padding:.25rem .8rem;border-radius:6px;font-size:.85rem;font-weight:600;margin-bottom:.8rem}
-.e-result .e-desc{font-size:.92rem;color:var(--gray)}
+.e-result .e-desc{font-size:.92rem;color:var(--gray);margin-bottom:.8rem}
+.safety-badge{display:inline-block;padding:.25rem .9rem;border-radius:20px;font-size:.8rem;font-weight:700;margin-bottom:.8rem;margin-right:.5rem}
+.safety-safe{background:#e8f5e9;color:#2e7d32;border:1.5px solid #2e7d32}
+.safety-caution{background:#fff3e0;color:#e65100;border:1.5px solid #e65100}
+.safety-avoid{background:#ffebee;color:#c62828;border:1.5px solid #c62828}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-top:1rem}
+.info-item{background:var(--bg);border-radius:10px;padding:.8rem 1rem;border:1px solid #e5e7eb}
+.info-item .label{display:block;font-size:.75rem;color:var(--gray);font-weight:600;margin-bottom:.2rem}
+.info-item .value{font-size:.9rem;color:var(--dark);font-weight:600}
+.info-item.full{grid-column:1/-1}
+.info-item ul{margin:0;padding-right:1.2rem;font-size:.85rem;color:var(--dark)}
+.info-item li{margin-bottom:.2rem}
 .empty-state{text-align:center;padding:3rem 1rem;color:var(--gray)}
 .empty-state .icon{font-size:3rem;margin-bottom:.8rem}
-.results-header{font-size:1rem;font-weight:600;color:var(--gray);margin-bottom:1rem;padding:.8rem 1rem;background:var(--primary-light);border-radius:10px}
+.empty-state .hint{font-size:.85rem;background:var(--primary-light);padding:1rem;border-radius:10px;margin-top:1rem;text-align:right;line-height:1.9}
+.results-header{font-size:1rem;font-weight:600;color:var(--primary);margin-bottom:1rem;padding:.8rem 1rem;background:var(--primary-light);border-radius:10px}
 footer{background:var(--dark);color:#e5e7eb;text-align:center;padding:1.5rem 1rem;font-size:.88rem;margin-top:auto}
 footer .brand{color:#a5d6a7;font-weight:600}
-@media(max-width:600px){header h1{font-size:1.5rem}.search-card{padding:1.2rem}.form-row{flex-direction:column}.nutrient-grid{grid-template-columns:repeat(2,1fr)}}
+footer .version{font-size:.7rem;opacity:.4;margin-top:.6rem}
+@media(max-width:600px){header h1{font-size:1.5rem}.search-card{padding:1.2rem}.form-row{flex-direction:column}.nutrient-grid{grid-template-columns:repeat(2,1fr)}.btn-row{flex-direction:column}.info-grid{grid-template-columns:1fr}}
 .hidden{display:none!important}
 </style>
 </head>
@@ -59,8 +77,8 @@ footer .brand{color:#a5d6a7;font-weight:600}
 <section class="search-section">
   <div class="search-card">
     <div class="toggle-group">
-      <button id="btnRaw" class="toggle-btn active" onclick="switchMode('raw')">🥗 المواد الغذائية</button>
-      <button id="btnE" class="toggle-btn" onclick="switchMode('e')">🧪 أرقام E</button>
+      <button type="button" id="btnRaw" class="toggle-btn active" onclick="switchMode('raw')">🥗 المواد الغذائية</button>
+      <button type="button" id="btnE" class="toggle-btn" onclick="switchMode('e')">🧪 أرقام E</button>
     </div>
 
     <div id="rawForm">
@@ -83,7 +101,7 @@ footer .brand{color:#a5d6a7;font-weight:600}
           </select>
         </div>
         <div class="form-group">
-          <label for="rawName">اسم المادة (أو اتركه فارغًا لعرض الفئة كاملة)</label>
+          <label for="rawName">اسم المادة (اتركه فارغًا لعرض الفئة كاملة)</label>
           <input type="text" id="rawName" list="rawList" placeholder="مثال: أرز، دجاج، تفاح..." autocomplete="off">
           <datalist id="rawList"></datalist>
         </div>
@@ -102,16 +120,21 @@ footer .brand{color:#a5d6a7;font-weight:600}
           <input type="number" id="rawAmount" min="1" max="100" value="100" step="1">
         </div>
       </div>
-      <button class="search-btn" onclick="searchRaw()">🔍 بحث عن القيم الغذائية</button>
+      <div class="btn-row">
+        <button type="button" class="search-btn" onclick="searchRaw()">🔍 بحث</button>
+      </div>
     </div>
 
     <div id="eForm" class="hidden">
       <div class="form-group">
-        <label for="eQuery">رقم E أو اسم المضاف</label>
-        <input type="text" id="eQuery" list="eList" placeholder="مثال: E300، E621..." autocomplete="off">
+        <label for="eQuery">رقم E أو الاسم أو الوظيفة</label>
+        <input type="text" id="eQuery" list="eList" placeholder="أمثلة: E300، 300، E-621، أسبارتام، ملون..." autocomplete="off">
         <datalist id="eList"></datalist>
       </div>
-      <button class="search-btn" onclick="searchE()">🔍 بحث عن المضاف</button>
+      <div class="btn-row">
+        <button type="button" class="search-btn secondary" onclick="searchE()">🔍 بحث</button>
+        <button type="button" class="search-btn light" onclick="showAllE()">📋 عرض الكل</button>
+      </div>
     </div>
   </div>
 </section>
@@ -123,24 +146,22 @@ footer .brand{color:#a5d6a7;font-weight:600}
 <footer>
   <p>Food Encyclopedia. All Rights Reserved</p>
   <p>Designed &amp; Developed by <span class="brand">[Hor]🍀</span></p>
+  <p class="version">v5.0 — التصنيف مبني على آراء EFSA والهيئات الرقابية · "آمن" تعني ضمن الحدود المسموحة</p>
 </footer>
 
 <script>
-/* ============ قاعدة البيانات (لكل 100 جرام) ============ */
+/* ============ قاعدة البيانات الغذائية (لكل 100 جرام) ============ */
 const rawMaterials = [
-  // لحوم
   {name:"لحم بقر (دهن متوسط، نيء)",en:"Beef, ground, raw",cat:"لحوم",kcal:254,protein:17.2,fat:20.0,carbs:0,sugars:0,fiber:0,water:62.0},
   {name:"لحم بقر (صافي، مطبوخ)",en:"Beef, lean, cooked",cat:"لحوم",kcal:250,protein:26.0,fat:15.0,carbs:0,sugars:0,fiber:0,water:58.0},
   {name:"لحم غنم (دهن متوسط، نيء)",en:"Lamb, raw",cat:"لحوم",kcal:294,protein:16.5,fat:25.0,carbs:0,sugars:0,fiber:0,water:58.0},
   {name:"لحم غنم (مطبوخ)",en:"Lamb, cooked",cat:"لحوم",kcal:258,protein:25.0,fat:17.0,carbs:0,sugars:0,fiber:0,water:57.0},
   {name:"لحم خنزير (دهن متوسط، نيء)",en:"Pork, raw",cat:"لحوم",kcal:242,protein:21.0,fat:17.0,carbs:0,sugars:0,fiber:0,water:61.0},
   {name:"لحم عجل (نيء)",en:"Veal, raw",cat:"لحوم",kcal:172,protein:20.0,fat:10.0,carbs:0,sugars:0,fiber:0,water:69.0},
-  // دواجن
   {name:"دجاج (صدر، جلد بدون، مطبوخ)",en:"Chicken, breast, skinless, cooked",cat:"دواجن",kcal:165,protein:31.0,fat:3.6,carbs:0,sugars:0,fiber:0,water:65.0},
   {name:"دجاج (فخذ، جلد بدون، مطبوخ)",en:"Chicken, thigh, skinless, cooked",cat:"دواجن",kcal:209,protein:26.0,fat:11.0,carbs:0,sugars:0,fiber:0,water:62.0},
   {name:"ديك رومي (صدر، مطبوخ)",en:"Turkey, breast, cooked",cat:"دواجن",kcal:135,protein:30.0,fat:1.0,carbs:0,sugars:0,fiber:0,water:68.0},
   {name:"بط (لحم، مطبوخ)",en:"Duck, meat, cooked",cat:"دواجن",kcal:337,protein:19.0,fat:28.0,carbs:0,sugars:0,fiber:0,water:52.0},
-  // أسماك
   {name:"سلمون (أطلسي، مطبوخ)",en:"Salmon, Atlantic, cooked",cat:"أسماك",kcal:206,protein:22.0,fat:12.0,carbs:0,sugars:0,fiber:0,water:64.0},
   {name:"تونة (معلبة في الماء)",en:"Tuna, canned in water",cat:"أسماك",kcal:116,protein:26.0,fat:1.0,carbs:0,sugars:0,fiber:0,water:72.0},
   {name:"ماكريل (مطبوخ)",en:"Mackerel, cooked",cat:"أسماك",kcal:262,protein:24.0,fat:18.0,carbs:0,sugars:0,fiber:0,water:58.0},
@@ -148,7 +169,6 @@ const rawMaterials = [
   {name:"بلطي (مطبوخ)",en:"Tilapia, cooked",cat:"أسماك",kcal:128,protein:26.0,fat:2.7,carbs:0,sugars:0,fiber:0,water:71.0},
   {name:"سمك القد (مطبوخ)",en:"Cod, cooked",cat:"أسماك",kcal:105,protein:23.0,fat:0.9,carbs:0,sugars:0,fiber:0,water:76.0},
   {name:"روبيان (مطبوخ)",en:"Shrimp, cooked",cat:"أسماك",kcal:99,protein:24.0,fat:0.3,carbs:0.2,sugars:0,fiber:0,water:75.0},
-  // بقوليات
   {name:"عدس (جاف، نيء)",en:"Lentils, raw",cat:"بقوليات",kcal:352,protein:25.0,fat:1.1,carbs:60.0,sugars:2.0,fiber:11.0,water:10.0},
   {name:"عدس (مطبوخ)",en:"Lentils, cooked",cat:"بقوليات",kcal:116,protein:9.0,fat:0.4,carbs:20.0,sugars:1.8,fiber:8.0,water:70.0},
   {name:"حمص (جاف، نيء)",en:"Chickpeas, raw",cat:"بقوليات",kcal:378,protein:20.5,fat:6.0,carbs:63.0,sugars:10.0,fiber:12.0,water:8.0},
@@ -158,7 +178,6 @@ const rawMaterials = [
   {name:"فول (جاف، نيء)",en:"Fava beans, raw",cat:"بقوليات",kcal:341,protein:26.0,fat:1.5,carbs:58.0,sugars:5.0,fiber:25.0,water:11.0},
   {name:"بازلاء (جافة، نيئة)",en:"Peas, dry, raw",cat:"بقوليات",kcal:341,protein:24.0,fat:1.2,carbs:60.0,sugars:8.0,fiber:25.0,water:11.0},
   {name:"فول صويا (جاف، نيء)",en:"Soybeans, raw",cat:"بقوليات",kcal:446,protein:36.5,fat:20.0,carbs:30.0,sugars:7.0,fiber:9.3,water:8.5},
-  // حبوب
   {name:"أرز أبيض (خام)",en:"Rice, white, raw",cat:"حبوب",kcal:365,protein:7.1,fat:0.7,carbs:80.0,sugars:0.1,fiber:1.3,water:11.6},
   {name:"أرز بني (خام)",en:"Rice, brown, raw",cat:"حبوب",kcal:370,protein:7.9,fat:2.9,carbs:77.2,sugars:0.9,fiber:3.5,water:10.4},
   {name:"أرز أبيض (مطبوخ)",en:"Rice, white, cooked",cat:"حبوب",kcal:130,protein:2.7,fat:0.3,carbs:28.0,sugars:0.1,fiber:0.4,water:68.0},
@@ -169,7 +188,6 @@ const rawMaterials = [
   {name:"برغل (خام)",en:"Bulgur, dry",cat:"حبوب",kcal:342,protein:12.3,fat:1.3,carbs:75.9,sugars:0.4,fiber:12.5,water:9.0},
   {name:"كينوا (خام)",en:"Quinoa, uncooked",cat:"حبوب",kcal:368,protein:14.1,fat:6.1,carbs:64.2,sugars:4.6,fiber:7.0,water:13.3},
   {name:"طحين أبيض (متعدد الأغراض)",en:"Flour, white, all-purpose",cat:"حبوب",kcal:364,protein:10.3,fat:1.0,carbs:76.3,sugars:0.3,fiber:2.7,water:11.0},
-  // خضروات
   {name:"بطاطس (نيئة)",en:"Potatoes, raw",cat:"خضروات",kcal:80,protein:1.8,fat:0.25,carbs:16.8,sugars:1.5,fiber:1.3,water:79.0},
   {name:"بطاطا حلوة (نيئة)",en:"Sweet potatoes, raw",cat:"خضروات",kcal:79,protein:2.0,fat:0.2,carbs:17.3,sugars:2.6,fiber:4.6,water:63.3},
   {name:"جزر (نيء)",en:"Carrot, raw",cat:"خضروات",kcal:41,protein:0.93,fat:0.24,carbs:9.58,sugars:4.74,fiber:2.8,water:88.3},
@@ -189,7 +207,6 @@ const rawMaterials = [
   {name:"بنجر (نيء)",en:"Beetroot, raw",cat:"خضروات",kcal:43,protein:1.6,fat:0.17,carbs:9.6,sugars:6.76,fiber:2.8,water:87.6},
   {name:"كوسة (نيئة)",en:"Zucchini, raw",cat:"خضروات",kcal:17,protein:1.2,fat:0.3,carbs:3.1,sugars:2.5,fiber:1.0,water:94.8},
   {name:"بامية (نيئة)",en:"Okra, raw",cat:"خضروات",kcal:33,protein:1.9,fat:0.2,carbs:7.5,sugars:1.5,fiber:3.2,water:89.6},
-  // فواكه
   {name:"تفاح (نيء)",en:"Apple, raw",cat:"فواكه",kcal:52,protein:0.26,fat:0.17,carbs:13.8,sugars:10.4,fiber:2.4,water:85.6},
   {name:"موز (نيء)",en:"Banana, raw",cat:"فواكه",kcal:89,protein:1.1,fat:0.33,carbs:22.8,sugars:12.2,fiber:2.6,water:74.9},
   {name:"برتقال (نيء)",en:"Orange, raw",cat:"فواكه",kcal:47,protein:0.94,fat:0.12,carbs:11.8,sugars:9.4,fiber:2.4,water:86.8},
@@ -203,37 +220,14 @@ const rawMaterials = [
   {name:"أفوكادو (نيء)",en:"Avocado, raw",cat:"فواكه",kcal:160,protein:2.0,fat:14.7,carbs:8.5,sugars:0.7,fiber:6.7,water:73.2},
   {name:"رمان (نيء)",en:"Pomegranate, raw",cat:"فواكه",kcal:83,protein:1.67,fat:1.17,carbs:18.7,sugars:13.7,fiber:4.0,water:78.0},
   {name:"كيوي (نيء)",en:"Kiwi, raw",cat:"فواكه",kcal:61,protein:1.14,fat:0.52,carbs:14.7,sugars:9.0,fiber:3.0,water:83.0},
-  // ألبان
   {name:"حليب بقر (كامل الدسم)",en:"Milk, whole",cat:"ألبان",kcal:61,protein:3.2,fat:3.3,carbs:4.8,sugars:5.1,fiber:0,water:88.0},
   {name:"حليب بقر (خالي الدسم)",en:"Milk, skim",cat:"ألبان",kcal:34,protein:3.4,fat:0.1,carbs:5.0,sugars:5.0,fiber:0,water:91.0},
   {name:"زبادي (كامل الدسم)",en:"Yogurt, whole milk",cat:"ألبان",kcal:61,protein:3.5,fat:3.3,carbs:4.7,sugars:4.7,fiber:0,water:88.0},
   {name:"جبن شيدر",en:"Cheese, cheddar",cat:"ألبان",kcal:402,protein:25.0,fat:33.0,carbs:1.3,sugars:0.5,fiber:0,water:37.0},
   {name:"جبن أبيض (قريش)",en:"Cheese, white, fresh",cat:"ألبان",kcal:98,protein:11.0,fat:4.5,carbs:2.0,sugars:2.0,fiber:0,water:80.0},
   {name:"لبنة",en:"Labneh",cat:"ألبان",kcal:150,protein:8.0,fat:12.0,carbs:3.0,sugars:3.0,fiber:0,water:75.0},
-  // مكسرات
   {name:"لوز (نيء)",en:"Almonds, raw",cat:"مكسرات",kcal:579,protein:21.2,fat:49.9,carbs:21.6,sugars:4.4,fiber:12.5,water:4.4},
   {name:"جوز (عين جمل، نيء)",en:"Walnuts, raw",cat:"مكسرات",kcal:654,protein:15.2,fat:65.2,carbs:13.7,sugars:2.6,fiber:6.7,water:4.1},
   {name:"كاجو (نيء)",en:"Cashews, raw",cat:"مكسرات",kcal:553,protein:18.2,fat:43.8,carbs:30.2,sugars:5.9,fiber:3.3,water:5.2},
   {name:"فستق (نيء)",en:"Pistachios, raw",cat:"مكسرات",kcal:560,protein:20.2,fat:45.3,carbs:27.2,sugars:7.7,fiber:10.6,water:4.0},
-  {name:"بذور عباد الشمس (مقشرة)",en:"Sunflower seeds, hulled",cat:"مكسرات",kcal:584,protein:20.8,fat:51.5,carbs:20.0,sugars:2.6,fiber:8.6,water:4.7},
-  {name:"بذور الشيا",en:"Chia seeds",cat:"مكسرات",kcal:486,protein:16.5,fat:30.7,carbs:42.1,sugars:0,fiber:34.4,water:5.8},
-  // زيوت
-  {name:"زيت زيتون (بكر ممتاز)",en:"Olive oil, extra virgin",cat:"زيوت",kcal:884,protein:0,fat:100,carbs:0,sugars:0,fiber:0,water:0},
-  {name:"زيت دوار الشمس",en:"Sunflower oil",cat:"زيوت",kcal:884,protein:0,fat:100,carbs:0,sugars:0,fiber:0,water:0},
-  {name:"زبدة (غير مملحة)",en:"Butter, unsalted",cat:"زيوت",kcal:717,protein:0.85,fat:81.1,carbs:0.06,sugars:0.06,fiber:0,water:17.9},
-  {name:"سمن نباتي",en:"Vegetable ghee",cat:"زيوت",kcal:884,protein:0,fat:100,carbs:0,sugars:0,fiber:0,water:0},
-  // أخرى
-  {name:"بيض دجاج (كامل، نيء)",en:"Egg, whole, raw",cat:"أخرى",kcal:143,protein:12.6,fat:9.5,carbs:0.7,sugars:0.4,fiber:0,water:76.2},
-  {name:"بياض بيض (نيء)",en:"Egg white, raw",cat:"أخرى",kcal:52,protein:10.9,fat:0.17,carbs:0.73,sugars:0.7,fiber:0,water:87.6},
-  {name:"عسل نحل",en:"Honey",cat:"أخرى",kcal:304,protein:0.3,fat:0,carbs:82.4,sugars:82.1,fiber:0.2,water:17.1},
-  {name:"سكر أبيض",en:"Sugar, white",cat:"أخرى",kcal:387,protein:0,fat:0,carbs:100,sugars:100,fiber:0,water:0.1}
-];
-
-/* ============ E-numbers ============ */
-const eNumbers = [
-  {code:"E100",name:"كركمين (Curcumin)",func:"ملون",desc:"ملون أصفر طبيعي مستخلص من الكركم."},
-  {code:"E120",name:"قرمز (Cochineal)",func:"ملون",desc:"ملون أحمر طبيعي مستخلص من الحشرات القرمزية."},
-  {code:"E150a",name:"كراميل عادي",func:"ملون",desc:"ملون بني يُستخدم في المشروبات الغازية."},
-  {code:"E160a",name:"بيتا كاروتين",func:"ملون",desc:"ملون برتقالي طبيعي، مقدمة لفيتامين A."},
-  {code:"E200",name:"حمض السوربيك",func:"مادة حافظة",desc:"يمنع نمو العفن والخمائر."},
-  {code:"E202",name:"سوربات البوتاسيوم",func:"م
+  {name:"بذور عباد الشمس (مقشرة)",en:"Sunflower see
