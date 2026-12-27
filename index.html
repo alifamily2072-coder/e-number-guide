@@ -3,147 +3,546 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Food Encyclopedia | الموسوعة الغذائية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Encyclopedia</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7f3;color:#25352c;font-family:Arial,sans-serif}
-header{background:#244b39;color:white;text-align:center;padding:35px 15px}
-header h1{font-size:27px;margin:0 0 10px}
-header p{color:#dce9df;font-size:13px}
-main{max-width:750px;margin:25px auto;padding:15px}
-.search{background:white;padding:20px;border-radius:15px;box-shadow:0 3px 15px #0000000c}
-input{width:100%;padding:15px;border:1px solid #ccd8ce;border-radius:9px;font-size:16px;margin:12px 0}
-button{background:#315f46;color:white;border:0;padding:13px 20px;border-radius:9px;font-size:15px;cursor:pointer}
-button:hover{background:#244b39}
-.categories{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}
-.categories button{background:#e2ebe3;color:#315f46}
-#result{margin-top:20px}
-.card{background:white;border-radius:14px;padding:20px;margin-top:15px;box-shadow:0 3px 15px #0000000c}
-.card h2{color:#315f46}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-td{padding:12px 7px;border-bottom:1px solid #e9eee9}
-td:last-child{font-weight:bold;text-align:left}
-footer{text-align:center;color:#78877d;padding:30px;font-size:12px}
-.note{font-size:12px;color:#77857a;line-height:1.8}
+body{margin:0;background:#f3f6f1;color:#263b30;font-family:Arial,sans-serif}
+header{background:#193e30;color:white;text-align:center;padding:38px 15px;border-bottom:4px solid #c5a66b}
+header h1{margin:0;font-size:27px;letter-spacing:1px}
+header p{color:#d9e4dc;font-size:13px}
+main{max-width:850px;margin:25px auto;padding:14px}
+.card{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 15px #00000009}
+h2,h3{color:#28543d}
+input,select{width:100%;padding:13px;border:1px solid #d8e1d9;border-radius:8px;background:white;font-size:15px;margin:7px 0 13px}
+button{padding:12px 18px;border:0;border-radius:8px;background:#28543d;color:white;cursor:pointer}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs button{background:#e8efe8;color:#28543d}
+.quantity{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:13px;color:#637568}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td{padding:11px 6px;border-bottom:1px solid #e8eee8;font-size:14px}
+td:last-child{text-align:left;direction:ltr;font-weight:bold}
+.tag{display:inline-block;background:#eaf1eb;color:#28543d;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px}
+.note{font-size:12px;color:#77877b;line-height:1.9}
+footer{text-align:center;padding:25px;color:#78877c;font-size:12px;line-height:2}
+.section{border-top:1px solid #e8eee8;padding-top:10px;margin-top:18px}
+@media(max-width:500px){.search{display:block}.search button{width:100%}}
 </style>
 </head>
 <body>
+
 <header>
-<h1>Food Encyclopedia</h1>
-<p>الموسوعة العلمية للمضافات الغذائية والمواد الخام</p>
+<h1>FOOD ENCYCLOPEDIA</h1>
+<p>الموسوعة العلمية للمواد الغذائية والمضافات والمواد الخام</p>
+<span class="tag">Food Science</span>
+<span class="tag">E-Numbers</span>
+<span class="tag">Raw Materials</span>
 </header>
 
 <main>
-<section class="search">
-<h2>ابحث في الموسوعة</h2>
-<p>أدخل رمز E أو اسم المادة الخام</p>
-<input id="query" placeholder="مثال: E100 أو Beef أو لحم">
-<button onclick="searchFood()">بحث</button>
-
-<div class="categories">
-<button onclick="showCategory('e')">E-Numbers</button>
-<button onclick="showCategory('raw')">المواد الخام</button>
+<div class="card">
+<h2>البحث في الموسوعة</h2>
+<p class="note">ابحثي باسم المادة أو الاسم العلمي أو الرمز.</p>
+<div class="search">
+<input id="q" placeholder="مثال: Beef أو لحم أو E100">
+<button onclick="search()">بحث</button>
 </div>
-</section>
+<div class="tabs">
+<button onclick="category('all')">الكل</button>
+<button onclick="category('raw')">المواد الخام</button>
+<button onclick="category('e')">E-Numbers</button>
+</div>
+</div>
 
-<div id="result"></div>
+<div class="card">
+<h2>تحديد الكمية</h2>
+<div class="quantity">
+<div>
+<label>العدد من 1 إلى 20</label>
+<select id="amount"></select>
+</div>
+<div>
+<label>وحدة القياس</label>
+<select id="unit">
+<option value="1">غرام (g)</option>
+<option value="1000">كيلوغرام (kg)</option>
+</select>
+</div>
+</div>
+<p class="note">تُحسب القيم الغذائية بناءً على الكمية المختارة، انطلاقاً من بيانات كل 100 غرام.</p>
+</div>
+
+<div id="result" class="card">
+<p class="note">أدخلي اسم المادة لعرض معلوماتها.</p>
+</div>
 </main>
 
 <footer>
-Food Encyclopedia © 2026
-<br>قاعدة بيانات تعليمية غذائية
+Food Encyclopedia<br>
+© 2026 All Rights Reserved.<br>
+Designed & Developed by Food Encyclopedia Team
 </footer>
 
 <script>
-const foods = [
+const foods=[
 {
-names:["e100","curcumin","كركمين","كركم"],
-name:"Curcumin",
-arabic:"الكركمين",
-type:"مضاف غذائي E100",
-details:"ملون غذائي أصفر، مصدره الأساسي الكركم.",
-values:null
+names:["beef","لحم","لحم البقر","لحم بقر"],
+ar:"لحم البقر",en:"Beef",code:"RAW-001",type:"raw",
+desc:"مادة خام حيوانية تستخدم في الصناعات الغذائية.",
+n:[250,26,15,0,0,72,18,2.6],
+chem:"مزيج حيوي من الماء والبروتينات والدهون والمعادن.",
+physical:"نسيج صلب، تتغير خصائصه حسب الحرارة والتخزين.",
+sol:"النسيج الكامل غير قابل للذوبان ككتلة واحدة.",
+industry:"اللحوم المفرومة والمعلبات والنقانق.",
+storage:"يحفظ مبرداً أو مجمداً وفق متطلبات سلامة الغذاء.",
+source:"USDA FoodData Central"
 },
 {
-names:["beef","لحم","لحم بقر","كيلوغرام لحم"],
-name:"Beef",
-arabic:"لحم البقر",
-type:"مادة خام",
-details:"القيم التالية تقديرية للحم البقر النيء لكل 100 غرام، وتختلف باختلاف القطعة ونسبة الدهون.",
-values:{
-"السعرات الحرارية":"250 kcal",
-"البروتين":"26 g",
-"الدهون":"15 g",
-"الكربوهيدرات":"0 g",
-"السكريات":"0 g",
-"الصوديوم":"72 mg",
-"الملح المكافئ":"0.18 g"
-}
+names:["sugar","سكر","سكروز","sucrose","سكر أبيض"],
+ar:"السكروز",en:"Sucrose",code:"RAW-002",type:"raw",
+desc:"سكر ثنائي يتكون من الغلوكوز والفركتوز.",
+n:[387,0,0,100,100,1,1,0.1],
+chem:"C12H22O11، الكتلة المولية 342.30 g/mol.",
+physical:"مادة صلبة بلورية بيضاء.",
+sol:"يذوب في الماء.",
+industry:"الحلويات والمخبوزات والمشروبات.",
+storage:"يحفظ في مكان جاف ووعاء محكم.",
+source:"USDA FoodData Central"
 },
 {
-names:["sugar","سكر"],
-name:"Sugar",
-arabic:"السكر",
-type:"مادة خام",
-details:"قيم تقريبية لكل 100 غرام من سكر المائدة.",
-values:{
-"السعرات الحرارية":"387 kcal",
-"البروتين":"0 g",
-"الدهون":"0 g",
-"الكربوهيدرات":"100 g",
-"السكريات":"100 g",
-"الصوديوم":"0 mg",
-"الملح المكافئ":"0 g"
-}
+names:["salt","ملح","كلوريد الصوديوم","sodium chloride","nacl"],
+ar:"كلوريد الصوديوم",en:"Sodium Chloride",code:"RAW-003",type:"raw",
+desc:"ملح الطعام، مركب أيوني من الصوديوم والكلور.",
+n:[0,0,0,0,0,39300,0,0],
+chem:"NaCl، الكتلة المولية 58.44 g/mol.",
+physical:"بلورات صلبة بيضاء.",
+sol:"يذوب في الماء.",
+industry:"الأغذية المحفوظة والصناعات الكيميائية.",
+storage:"يحفظ جافاً بعيداً عن الرطوبة.",
+source:"USDA FoodData Central"
 },
 {
-names:["salt","ملح","sodium chloride"],
-name:"Sodium Chloride",
-arabic:"كلوريد الصوديوم",
-type:"مادة خام",
-details:"ملح الطعام، قيم تقريبية لكل 100 غرام.",
-values:{
-"السعرات الحرارية":"0 kcal",
-"البروتين":"0 g",
-"الدهون":"0 g",
-"الكربوهيدرات":"0 g",
-"السكريات":"0 g",
-"الصوديوم":"39300 mg",
-"الملح المكافئ":"100 g"
-}
+names:["water","ماء","مياه"],
+ar:"الماء",en:"Water",code:"RAW-004",type:"raw",
+desc:"مادة أساسية في الأغذية والعمليات الصناعية.",
+n:[0,0,0,0,0,0,0,0],
+chem:"H2O، الكتلة المولية 18.015 g/mol.",
+physical:"سائل شفاف عديم اللون.",
+sol:"مذيب قطبي لكثير من المواد.",
+industry:"المشروبات والطبخ والتصنيع.",
+storage:"يخزن في أوعية نظيفة مخصصة للمياه.",
+source:"مراجع الكيمياء الأساسية"
+},
+{
+names:["olive oil","زيت الزيتون"],
+ar:"زيت الزيتون",en:"Olive Oil",code:"RAW-005",type:"raw",
+desc:"زيت نباتي يستخرج من ثمار الزيتون.",
+n:[884,0,100,0,0,2,1,0.6],
+chem:"خليط من الدهون الثلاثية والأحماض الدهنية.",
+physical:"سائل زيتي.",
+sol:"غير ممتزج بالماء.",
+industry:"الطبخ والصلصات والمعلبات الغذائية.",
+storage:"يحفظ بعيداً عن الضوء والحرارة.",
+source:"USDA FoodData Central"
+},
+{
+names:["e100","curcumin","كركمين","الكركمين"],
+ar:"الكركمين",en:"Curcumin",code:"E100",type:"e",
+desc:"ملون غذائي أصفر يرتبط بالكركم.",
+chem:"C21H20O6، الكتلة المولية 368.38 g/mol.",
+physical:"مسحوق أصفر إلى برتقالي.",
+sol:"ضعيف الذوبان في الماء.",
+industry:"التلوين الغذائي.",
+storage:"حسب مواصفات المورد.",
+source:"مراجع المضافات الغذائية"
+},
+{
+names:["e330","citric acid","حمض الستريك","حامض الستريك"],
+ar:"حمض الستريك",en:"Citric Acid",code:"E330",type:"e",
+desc:"منظم حموضة يستخدم في الأغذية والمشروبات.",
+chem:"C6H8O7، الكتلة المولية 192.12 g/mol.",
+physical:"بلورات أو مسحوق أبيض.",
+sol:"يذوب في الماء.",
+industry:"المشروبات والحلويات وتنظيم الحموضة.",
+storage:"يحفظ جافاً في وعاء محكم.",
+source:"مراجع المضافات الغذائية"
 }
 ];
 
-function searchFood(){
-const q=document.getElementById("query").value.trim().toLowerCase();
-const found=foods.filter(f=>f.names.some(n=>n.toLowerCase().includes(q)));
-if(!q){document.getElementById("result").innerHTML="<p>اكتب اسم المادة أو رمزها أولاً.</p>";return;}
-if(found.length===0){
-document.getElementById("result").innerHTML="<div class='card'>لم نعثر على المادة في قاعدة البيانات الحالية.</div>";
-return;
-}
-document.getElementById("result").innerHTML=found.map(f=>render(f)).join("");
+const labels=[
+"السعرات الحرارية (kcal)",
+"البروتين (g)",
+"الدهون (g)",
+"الكربوهيدرات (g)",
+"السكريات (g)",
+"الصوديوم (mg)",
+"الكالسيوم (mg)",
+"الحديد (mg)"
+];
+
+const amount=document.getElementById("amount");
+for(let i=1;i<=20;i++){
+let op=document.createElement("option");
+op.value=i;
+op.textContent=i;
+amount.appendChild(op);
 }
 
 function render(f){
-let html=`<div class="card"><h2>${f.arabic}</h2>
-<p><b>${f.name}</b></p><p>${f.type}</p><p>${f.details}</p>`;
-if(f.values){
-html+="<h3>التركيب الغذائي لكل 100 غرام</h3><table>";
-for(let key in f.values)html+=`<tr><td>${key}</td><td>${f.values[key]}</td></tr>`;
-html+="</table>";
-}
-return html+"</div>";
+let result=document.getElementById("result");
+let quantity=Number(amount.value);
+let factor=Number(document.getElementById("unit").value);
+let grams=quantity*factor;
+
+let html=`
+<h2>${f.ar}</h2>
+<p>${f.en}</p>
+<span class="tag">${f.code}</span>
+<span class="tag">${f.type==="e"?"مضاف غذائي":"مادة خام"}</span>
+<div class="section">
+<h3>التعريف</h3><p>${f.desc}</p>
+</div>`;
+
+if(f.n){
+html+=`<div class="section">
+<h3>التركيب الغذائي للكمية المختارة (${grams} g)</h3>
+<table>`;
+f.n.forEach((v,i)=>{
+html+=`<tr><td>${labels[i]}</td><td>${(v*grams/100).toFixed(2)}</td></tr>`;
+});
+html+=`</table>
+<p class="note">القيم تقديرية ومحسوبة من بيانات كل 100 غرام. تختلف حسب النوع والمصدر وطريقة التحضير.</p>
+</div>`;
 }
 
-function showCategory(type){
-const list=foods.filter(f=>type==="e"?f.type.includes("E100"):f.type==="مادة خام");
-document.getElementById("result").innerHTML=list.map(f=>render(f)).join("");
+html+=`
+<div class="section"><h3>الخصائص الكيميائية</h3><p>${f.chem}</p></div>
+<div class="section"><h3>الخصائص الفيزيائية</h3><p>${f.physical}</p></div>
+<div class="section"><h3>الذوبانية</h3><p>${f.sol}</p></div>
+<div class="section"><h3>الاستخدامات الصناعية</h3><p>${f.industry}</p></div>
+<div class="section"><h3>التخزين</h3><p>${f.storage}</p></div>
+<div class="section"><h3>المصدر المرجعي</h3><p>${f.source}</p></div>
+`;
+result.innerHTML=html;
 }
+
+function search(){
+let q=document.getElementById("q").value.trim().toLowerCase();
+if(!q){
+document.getElementById("result").innerHTML="اكتبي اسم المادة أو رمزها أولاً.";
+return;
+}
+let found=foods.filter(f=>
+f.names.some(n=>n.toLowerCase()===q)||
+f.ar.toLowerCase()===q||
+f.en.toLowerCase()===q||
+f.code.toLowerCase()===q
+);
+if(found.length===0){
+document.getElementById("result").innerHTML=
+"لم نعثر على هذه المادة في قاعدة البيانات الحالية.";
+return;
+}
+render(found[0]);
+}
+
+function category(type){
+let found=foods.filter(f=>type==="all"||f.type===type);
+document.getElementById("result").innerHTML=found.map(f=>
+`<div style="padding:12px;border-bottom:1px solid #eee;cursor:pointer" onclick="document.getElementById('q').value='${f.code}';search()">
+<strong>${f.ar}</strong><br><small>${f.en} — ${f.code}</small></div>`
+).join("");
+}
+
+document.getElementById("q").addEventListener("keydown",function(e){
+if(e.key==="Enter")search();
+});
+document.getElementById("amount").addEventListener("change",function(){
+if(document.getElementById("q").value.trim())search();
+});
+document.getElementById("unit").addEventListener("change",function(){
+if(document.getElementById("q").value.trim())search();
+});
 </script>
+
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Encyclopedia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f1;color:#263b30;font-family:Arial,sans-serif}
+header{background:#193e30;color:white;text-align:center;padding:38px 15px;border-bottom:4px solid #c5a66b}
+header h1{margin:0;font-size:27px;letter-spacing:1px}
+header p{color:#d9e4dc;font-size:13px}
+main{max-width:850px;margin:25px auto;padding:14px}
+.card{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 15px #00000009}
+h2,h3{color:#28543d}
+input,select{width:100%;padding:13px;border:1px solid #d8e1d9;border-radius:8px;background:white;font-size:15px;margin:7px 0 13px}
+button{padding:12px 18px;border:0;border-radius:8px;background:#28543d;color:white;cursor:pointer}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs button{background:#e8efe8;color:#28543d}
+.quantity{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:13px;color:#637568}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td{padding:11px 6px;border-bottom:1px solid #e8eee8;font-size:14px}
+td:last-child{text-align:left;direction:ltr;font-weight:bold}
+.tag{display:inline-block;background:#eaf1eb;color:#28543d;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px}
+.note{font-size:12px;color:#77877b;line-height:1.9}
+footer{text-align:center;padding:25px;color:#78877c;font-size:12px;line-height:2}
+.section{border-top:1px solid #e8eee8;padding-top:10px;margin-top:18px}
+@media(max-width:500px){.search{display:block}.search button{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>FOOD ENCYCLOPEDIA</h1>
+<p>الموسوعة العلمية للمواد الغذائية والمضافات والمواد الخام</p>
+<span class="tag">Food Science</span>
+<span class="tag">E-Numbers</span>
+<span class="tag">Raw Materials</span>
+</header>
+
+<main>
+<div class="card">
+<h2>البحث في الموسوعة</h2>
+<p class="note">ابحثي باسم المادة أو الاسم العلمي أو الرمز.</p>
+<div class="search">
+<input id="q" placeholder="مثال: Beef أو لحم أو E100">
+<button onclick="search()">بحث</button>
+</div>
+<div class="tabs">
+<button onclick="category('all')">الكل</button>
+<button onclick="category('raw')">المواد الخام</button>
+<button onclick="category('e')">E-Numbers</button>
+</div>
+</div>
+
+<div class="card">
+<h2>تحديد الكمية</h2>
+<div class="quantity">
+<div>
+<label>العدد من 1 إلى 20</label>
+<select id="amount"></select>
+</div>
+<div>
+<label>وحدة القياس</label>
+<select id="unit">
+<option value="1">غرام (g)</option>
+<option value="1000">كيلوغرام (kg)</option>
+</select>
+</div>
+</div>
+<p class="note">تُحسب القيم الغذائية بناءً على الكمية المختارة، انطلاقاً من بيانات كل 100 غرام.</p>
+</div>
+
+<div id="result" class="card">
+<p class="note">أدخلي اسم المادة لعرض معلوماتها.</p>
+</div>
+</main>
+
+<footer>
+Food Encyclopedia<br>
+© 2026 All Rights Reserved.<br>
+Designed & Developed by Food Encyclopedia Team
+</footer>
+
+<script>
+const foods=[
+{
+names:["beef","لحم","لحم البقر","لحم بقر"],
+ar:"لحم البقر",en:"Beef",code:"RAW-001",type:"raw",
+desc:"مادة خام حيوانية تستخدم في الصناعات الغذائية.",
+n:[250,26,15,0,0,72,18,2.6],
+chem:"مزيج حيوي من الماء والبروتينات والدهون والمعادن.",
+physical:"نسيج صلب، تتغير خصائصه حسب الحرارة والتخزين.",
+sol:"النسيج الكامل غير قابل للذوبان ككتلة واحدة.",
+industry:"اللحوم المفرومة والمعلبات والنقانق.",
+storage:"يحفظ مبرداً أو مجمداً وفق متطلبات سلامة الغذاء.",
+source:"USDA FoodData Central"
+},
+{
+names:["sugar","سكر","سكروز","sucrose","سكر أبيض"],
+ar:"السكروز",en:"Sucrose",code:"RAW-002",type:"raw",
+desc:"سكر ثنائي يتكون من الغلوكوز والفركتوز.",
+n:[387,0,0,100,100,1,1,0.1],
+chem:"C12H22O11، الكتلة المولية 342.30 g/mol.",
+physical:"مادة صلبة بلورية بيضاء.",
+sol:"يذوب في الماء.",
+industry:"الحلويات والمخبوزات والمشروبات.",
+storage:"يحفظ في مكان جاف ووعاء محكم.",
+source:"USDA FoodData Central"
+},
+{
+names:["salt","ملح","كلوريد الصوديوم","sodium chloride","nacl"],
+ar:"كلوريد الصوديوم",en:"Sodium Chloride",code:"RAW-003",type:"raw",
+desc:"ملح الطعام، مركب أيوني من الصوديوم والكلور.",
+n:[0,0,0,0,0,39300,0,0],
+chem:"NaCl، الكتلة المولية 58.44 g/mol.",
+physical:"بلورات صلبة بيضاء.",
+sol:"يذوب في الماء.",
+industry:"الأغذية المحفوظة والصناعات الكيميائية.",
+storage:"يحفظ جافاً بعيداً عن الرطوبة.",
+source:"USDA FoodData Central"
+},
+{
+names:["water","ماء","مياه"],
+ar:"الماء",en:"Water",code:"RAW-004",type:"raw",
+desc:"مادة أساسية في الأغذية والعمليات الصناعية.",
+n:[0,0,0,0,0,0,0,0],
+chem:"H2O، الكتلة المولية 18.015 g/mol.",
+physical:"سائل شفاف عديم اللون.",
+sol:"مذيب قطبي لكثير من المواد.",
+industry:"المشروبات والطبخ والتصنيع.",
+storage:"يخزن في أوعية نظيفة مخصصة للمياه.",
+source:"مراجع الكيمياء الأساسية"
+},
+{
+names:["olive oil","زيت الزيتون"],
+ar:"زيت الزيتون",en:"Olive Oil",code:"RAW-005",type:"raw",
+desc:"زيت نباتي يستخرج من ثمار الزيتون.",
+n:[884,0,100,0,0,2,1,0.6],
+chem:"خليط من الدهون الثلاثية والأحماض الدهنية.",
+physical:"سائل زيتي.",
+sol:"غير ممتزج بالماء.",
+industry:"الطبخ والصلصات والمعلبات الغذائية.",
+storage:"يحفظ بعيداً عن الضوء والحرارة.",
+source:"USDA FoodData Central"
+},
+{
+names:["e100","curcumin","كركمين","الكركمين"],
+ar:"الكركمين",en:"Curcumin",code:"E100",type:"e",
+desc:"ملون غذائي أصفر يرتبط بالكركم.",
+chem:"C21H20O6، الكتلة المولية 368.38 g/mol.",
+physical:"مسحوق أصفر إلى برتقالي.",
+sol:"ضعيف الذوبان في الماء.",
+industry:"التلوين الغذائي.",
+storage:"حسب مواصفات المورد.",
+source:"مراجع المضافات الغذائية"
+},
+{
+names:["e330","citric acid","حمض الستريك","حامض الستريك"],
+ar:"حمض الستريك",en:"Citric Acid",code:"E330",type:"e",
+desc:"منظم حموضة يستخدم في الأغذية والمشروبات.",
+chem:"C6H8O7، الكتلة المولية 192.12 g/mol.",
+physical:"بلورات أو مسحوق أبيض.",
+sol:"يذوب في الماء.",
+industry:"المشروبات والحلويات وتنظيم الحموضة.",
+storage:"يحفظ جافاً في وعاء محكم.",
+source:"مراجع المضافات الغذائية"
+}
+];
+
+const labels=[
+"السعرات الحرارية (kcal)",
+"البروتين (g)",
+"الدهون (g)",
+"الكربوهيدرات (g)",
+"السكريات (g)",
+"الصوديوم (mg)",
+"الكالسيوم (mg)",
+"الحديد (mg)"
+];
+
+const amount=document.getElementById("amount");
+for(let i=1;i<=20;i++){
+let op=document.createElement("option");
+op.value=i;
+op.textContent=i;
+amount.appendChild(op);
+}
+
+function render(f){
+let result=document.getElementById("result");
+let quantity=Number(amount.value);
+let factor=Number(document.getElementById("unit").value);
+let grams=quantity*factor;
+
+let html=`
+<h2>${f.ar}</h2>
+<p>${f.en}</p>
+<span class="tag">${f.code}</span>
+<span class="tag">${f.type==="e"?"مضاف غذائي":"مادة خام"}</span>
+<div class="section">
+<h3>التعريف</h3><p>${f.desc}</p>
+</div>`;
+
+if(f.n){
+html+=`<div class="section">
+<h3>التركيب الغذائي للكمية المختارة (${grams} g)</h3>
+<table>`;
+f.n.forEach((v,i)=>{
+html+=`<tr><td>${labels[i]}</td><td>${(v*grams/100).toFixed(2)}</td></tr>`;
+});
+html+=`</table>
+<p class="note">القيم تقديرية ومحسوبة من بيانات كل 100 غرام. تختلف حسب النوع والمصدر وطريقة التحضير.</p>
+</div>`;
+}
+
+html+=`
+<div class="section"><h3>الخصائص الكيميائية</h3><p>${f.chem}</p></div>
+<div class="section"><h3>الخصائص الفيزيائية</h3><p>${f.physical}</p></div>
+<div class="section"><h3>الذوبانية</h3><p>${f.sol}</p></div>
+<div class="section"><h3>الاستخدامات الصناعية</h3><p>${f.industry}</p></div>
+<div class="section"><h3>التخزين</h3><p>${f.storage}</p></div>
+<div class="section"><h3>المصدر المرجعي</h3><p>${f.source}</p></div>
+`;
+result.innerHTML=html;
+}
+
+function search(){
+let q=document.getElementById("q").value.trim().toLowerCase();
+if(!q){
+document.getElementById("result").innerHTML="اكتبي اسم المادة أو رمزها أولاً.";
+return;
+}
+let found=foods.filter(f=>
+f.names.some(n=>n.toLowerCase()===q)||
+f.ar.toLowerCase()===q||
+f.en.toLowerCase()===q||
+f.code.toLowerCase()===q
+);
+if(found.length===0){
+document.getElementById("result").innerHTML=
+"لم نعثر على هذه المادة في قاعدة البيانات الحالية.";
+return;
+}
+render(found[0]);
+}
+
+function category(type){
+let found=foods.filter(f=>type==="all"||f.type===type);
+document.getElementById("result").innerHTML=found.map(f=>
+`<div style="padding:12px;border-bottom:1px solid #eee;cursor:pointer" onclick="document.getElementById('q').value='${f.code}';search()">
+<strong>${f.ar}</strong><br><small>${f.en} — ${f.code}</small></div>`
+).join("");
+}
+
+document.getElementById("q").addEventListener("keydown",function(e){
+if(e.key==="Enter")search();
+});
+document.getElementById("amount").addEventListener("change",function(){
+if(document.getElementById("q").value.trim())search();
+});
+document.getElementById("unit").addEventListener("change",function(){
+if(document.getElementById("q").value.trim())search();
+});
+</script>
+
+</body>
+</html>
+
 
 © 2026 Food Encyclopedia. All Rights Reserved
 
