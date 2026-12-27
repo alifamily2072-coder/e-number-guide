@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الموسوعة الغذائية الشاملة | Food Encyclopedia v6.0</title>
+<title>الموسوعة الغذائية الشاملة | Food Encyclopedia v5.1</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--primary:#2e7d32;--primary-light:#e8f5e9;--secondary:#1565c0;--secondary-light:#e3f2fd;--accent:#6a1b9a;--accent-light:#f3e5f5;--dark:#1b1b1b;--gray:#6b7280;--border:#d1d5db;--bg:#f8fafc;--card:#fff;--radius:14px;--shadow:0 4px 20px rgba(0,0,0,.06)}
+:root{--primary:#2e7d32;--primary-light:#e8f5e9;--secondary:#1565c0;--secondary-light:#e3f2fd;--safe:#2e7d32;--caution:#e65100;--avoid:#c62828;--dark:#1b1b1b;--gray:#6b7280;--border:#d1d5db;--bg:#f8fafc;--card:#fff;--radius:14px;--shadow:0 4px 20px rgba(0,0,0,.06)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--dark);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
 header{background:linear-gradient(135deg,var(--primary) 0%,#1b5e20 100%);color:#fff;padding:2rem 1rem 2.5rem;text-align:center}
 header h1{font-size:2rem;font-weight:700;margin-bottom:.4rem}
 header p{font-size:.95rem;opacity:.85}
-.search-section{max-width:1000px;margin:-1.8rem auto 2rem;padding:0 1rem;position:relative;z-index:2}
+.search-section{max-width:950px;margin:-1.8rem auto 2rem;padding:0 1rem;position:relative;z-index:2}
 .search-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.8rem}
 .toggle-group{display:flex;gap:.8rem;margin-bottom:1.5rem;justify-content:center;flex-wrap:wrap}
 .toggle-btn{flex:1;min-width:180px;padding:.85rem 1.2rem;border:2px solid var(--border);border-radius:10px;background:#fff;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .25s;color:var(--gray)}
@@ -30,28 +30,24 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 .search-btn.secondary:hover{background:#0d47a1}
 .search-btn.light{background:#fff;color:var(--primary);border:2px solid var(--primary)}
 .search-btn.light:hover{background:var(--primary-light)}
-.results-section{max-width:1000px;margin:0 auto 3rem;padding:0 1rem;flex:1}
+.results-section{max-width:950px;margin:0 auto 3rem;padding:0 1rem;flex:1}
 .result-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.8rem;margin-bottom:1.5rem;border-right:5px solid var(--primary);animation:fadeIn .35s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .result-card h2{font-size:1.35rem;color:var(--primary);margin-bottom:.3rem}
 .result-subtitle{font-size:.85rem;color:var(--gray);margin-bottom:1.2rem}
 .category-badge{display:inline-block;background:var(--primary-light);color:var(--primary);padding:.2rem .7rem;border-radius:6px;font-size:.78rem;font-weight:600;margin-right:.5rem;vertical-align:middle}
-.nutrient-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem}
-.nutrient-item{background:var(--bg);border-radius:10px;padding:.8rem .9rem;text-align:center;border:1px solid #e5e7eb}
-.nutrient-item .label{display:block;font-size:.73rem;color:var(--gray);font-weight:600;margin-bottom:.2rem}
-.nutrient-item .value{font-size:1.15rem;font-weight:700;color:var(--dark)}
-.nutrient-item .unit{font-size:.7rem;color:var(--gray);margin-right:2px}
-.nutrient-item.zero .value{color:#9ca3af}
-.nutrient-item.highlight{background:linear-gradient(135deg,#fff8e1,#ffecb3);border-color:#ffc107}
-.nutrient-item.highlight .value{color:#e65100}
-.section-block{margin-top:1.4rem;padding-top:1.2rem;border-top:2px dashed #e5e7eb}
-.section-block h3{font-size:1rem;color:var(--primary);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
-.section-block.vitamins h3{color:var(--accent)}
-.section-block.vitamins .nutrient-item{background:var(--accent-light);border-color:#e1bee7}
-.section-block.minerals h3{color:#00695c}
-.section-block.minerals .nutrient-item{background:#e0f2f1;border-color:#b2dfdb}
-.section-block.fat-details h3{color:#c62828}
-.section-block.fat-details .nutrient-item{background:#ffebee;border-color:#ffcdd2}
+.nutrient-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.9rem}
+.nutrient-item{background:var(--bg);border-radius:10px;padding:.9rem 1rem;text-align:center;border:1px solid #e5e7eb}
+.nutrient-item .label{display:block;font-size:.78rem;color:var(--gray);font-weight:600;margin-bottom:.25rem}
+.nutrient-item .value{font-size:1.25rem;font-weight:700;color:var(--dark)}
+.nutrient-item .unit{font-size:.75rem;color:var(--gray);margin-right:2px}
+.extras-section{margin-top:1.4rem;padding-top:1.2rem;border-top:2px dashed #e5e7eb}
+.extras-section h3{font-size:1rem;color:var(--primary);margin-bottom:.8rem}
+.extras-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem}
+.extra-item{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-radius:10px;padding:.7rem .9rem;border:1px solid #c8e6c9;text-align:center}
+.extra-item .label{display:block;font-size:.75rem;color:#1b5e20;font-weight:700;margin-bottom:.15rem}
+.extra-item .value{display:block;font-size:1rem;font-weight:700;color:var(--dark)}
+.extra-item .note{display:block;font-size:.7rem;color:#558b2f;margin-top:.1rem}
 .e-result .e-code{display:inline-block;background:var(--secondary);color:#fff;padding:.25rem .9rem;border-radius:8px;font-weight:700;font-size:1.1rem;margin-bottom:.6rem}
 .e-result .e-name{font-size:1.2rem;font-weight:700;margin-bottom:.4rem}
 .e-result .e-function{display:inline-block;background:var(--secondary-light);color:var(--secondary);padding:.25rem .8rem;border-radius:6px;font-size:.85rem;font-weight:600;margin-bottom:.8rem}
@@ -125,8 +121,8 @@ footer .version{font-size:.7rem;opacity:.4;margin-top:.6rem}
           </select>
         </div>
         <div class="form-group">
-          <label for="rawAmount">الكمية (أي رقم موجب — عشرية أو كبيرة)</label>
-          <input type="number" id="rawAmount" step="any" min="0.01" value="100" placeholder="مثال: 150، 0.5، 2500">
+          <label for="rawAmount">الكمية (1 - 100)</label>
+          <input type="number" id="rawAmount" min="1" max="100" value="100" step="1">
         </div>
       </div>
       <div class="btn-row">
@@ -155,58 +151,104 @@ footer .version{font-size:.7rem;opacity:.4;margin-top:.6rem}
 <footer>
   <p>Food Encyclopedia. All Rights Reserved</p>
   <p>Designed &amp; Developed by <span class="brand">[Hor]🍀</span></p>
-  <p class="version">v6.0 — بيانات القيم الغذائية لكل 100 جم · مبنية على USDA FoodData Central</p>
+  <p class="version">v5.1 — البحث الفوري في المواد الغذائية + فيتامينات ومعادن</p>
 </footer>
 
 <script>
-/* =========================================================
-   قاعدة البيانات الغذائية (لكل 100 جرام)
-   الحقول:
-   kcal, protein, fat, carbs, sugars, fiber, water  ← ماكرو
-   sat, trans, chol                                  ← تفاصيل الدهون
-   vA, vC, vD, vE, vK                                ← فيتامينات (µg/mg)
-   b1, b2, b3, b6, b12, folate                       ← فيتامينات B (mg/µg)
-   ca, fe, mg, ph, k, na, zn, se                     ← معادن (mg/µg)
-   ========================================================= */
+/* ============ قاعدة البيانات الغذائية (لكل 100 جرام) ============ */
 const rawMaterials = [
-  /* ===== لحوم ===== */
-  {name:"لحم بقر (دهن متوسط، نيء)",en:"Beef, ground, raw",cat:"لحوم",kcal:254,protein:17.2,fat:20.0,carbs:0,sugars:0,fiber:0,water:62.0,sat:8.1,trans:1.2,chol:71,vA:0,vC:0,vD:0.1,vE:0.4,vK:1.5,b1:0.05,b2:0.15,b3:4.8,b6:0.35,b12:2.1,folate:6,ca:18,fe:2.4,mg:18,ph:175,k:300,na:66,zn:4.6,se:16},
-  {name:"لحم بقر (صافي، مطبوخ)",en:"Beef, lean, cooked",cat:"لحوم",kcal:250,protein:26.0,fat:15.0,carbs:0,sugars:0,fiber:0,water:58.0,sat:5.9,trans:0.9,chol:88,vA:0,vC:0,vD:0.1,vE:0.4,vK:1.5,b1:0.05,b2:0.18,b3:5.5,b6:0.4,b12:2.5,folate:7,ca:15,fe:2.7,mg:20,ph:200,k:320,na:72,zn:5.5,se:20},
-  {name:"لحم غنم (دهن متوسط، نيء)",en:"Lamb, raw",cat:"لحوم",kcal:294,protein:16.5,fat:25.0,carbs:0,sugars:0,fiber:0,water:58.0,sat:10.9,trans:1.8,chol:78,vA:0,vC:0,vD:0.1,vE:0.5,vK:2.0,b1:0.12,b2:0.2,b3:5.0,b6:0.14,b12:2.5,folate:18,ca:17,fe:1.5,mg:21,ph:160,k:260,na:72,zn:3.5,se:18},
-  {name:"لحم غنم (مطبوخ)",en:"Lamb, cooked",cat:"لحوم",kcal:258,protein:25.0,fat:17.0,carbs:0,sugars:0,fiber:0,water:57.0,sat:7.5,trans:1.2,chol:97,vA:0,vC:0,vD:0.1,vE:0.4,vK:2.0,b1:0.1,b2:0.22,b3:5.5,b6:0.15,b12:2.7,folate:18,ca:18,fe:1.8,mg:22,ph:180,k:280,na:78,zn:4.0,se:20},
-  {name:"لحم خنزير (دهن متوسط، نيء)",en:"Pork, raw",cat:"لحوم",kcal:242,protein:21.0,fat:17.0,carbs:0,sugars:0,fiber:0,water:61.0,sat:6.1,trans:0.1,chol:66,vA:2,vC:0.6,vD:0.6,vE:0.2,vK:0,b1:0.7,b2:0.2,b3:5.0,b6:0.5,b12:0.6,folate:5,ca:14,fe:1.0,mg:20,ph:190,k:340,na:60,zn:2.2,se:25},
-  {name:"لحم عجل (نيء)",en:"Veal, raw",cat:"لحوم",kcal:172,protein:20.0,fat:10.0,carbs:0,sugars:0,fiber:0,water:69.0,sat:4.0,trans:0.5,chol:75,vA:0,vC:0,vD:0.1,vE:0.3,vK:1.0,b1:0.07,b2:0.2,b3:5.0,b6:0.4,b12:1.5,folate:10,ca:15,fe:1.5,mg:20,ph:190,k:310,na:80,zn:2.5,se:10},
-
-  /* ===== دواجن ===== */
-  {name:"دجاج (صدر، جلد بدون، مطبوخ)",en:"Chicken, breast, skinless, cooked",cat:"دواجن",kcal:165,protein:31.0,fat:3.6,carbs:0,sugars:0,fiber:0,water:65.0,sat:1.0,trans:0.03,chol:85,vA:6,vC:0,vD:0.1,vE:0.27,vK:0.3,b1:0.06,b2:0.15,b3:13.7,b6:0.6,b12:0.34,folate:4,ca:15,fe:1.0,mg:29,ph:228,k:256,na:74,zn:1.0,se:27.6},
-  {name:"دجاج (فخذ، جلد بدون، مطبوخ)",en:"Chicken, thigh, skinless, cooked",cat:"دواجن",kcal:209,protein:26.0,fat:11.0,carbs:0,sugars:0,fiber:0,water:62.0,sat:3.0,trans:0.05,chol:130,vA:15,vC:0,vD:0.1,vE:0.4,vK:2.5,b1:0.08,b2:0.2,b3:5.0,b6:0.35,b12:0.5,folate:6,ca:12,fe:1.3,mg:23,ph:180,k:240,na:80,zn:2.0,se:20},
-  {name:"ديك رومي (صدر، مطبوخ)",en:"Turkey, breast, cooked",cat:"دواجن",kcal:135,protein:30.0,fat:1.0,carbs:0,sugars:0,fiber:0,water:68.0,sat:0.3,trans:0.02,chol:60,vA:5,vC:0,vD:0.1,vE:0.1,vK:0,b1:0.06,b2:0.15,b3:8.0,b6:0.6,b12:0.4,folate:7,ca:15,fe:1.2,mg:28,ph:210,k:240,na:70,zn:1.4,se:25},
-  {name:"بط (لحم، مطبوخ)",en:"Duck, meat, cooked",cat:"دواجن",kcal:337,protein:19.0,fat:28.0,carbs:0,sugars:0,fiber:0,water:52.0,sat:9.7,trans:0.2,chol:84,vA:77,vC:0,vD:0.1,vE:0.7,vK:5.0,b1:0.2,b2:0.3,b3:4.5,b6:0.3,b12:0.4,folate:6,ca:11,fe:2.5,mg:17,ph:160,k:230,na:65,zn:1.8,se:20},
-
-  /* ===== أسماك ===== */
-  {name:"سلمون (أطلسي، مطبوخ)",en:"Salmon, Atlantic, cooked",cat:"أسماك",kcal:206,protein:22.0,fat:12.0,carbs:0,sugars:0,fiber:0,water:64.0,sat:2.4,trans:0,chol:55,vA:13,vC:3.9,vD:13.1,vE:1.1,vK:0.1,b1:0.23,b2:0.14,b3:8.5,b6:0.85,b12:3.2,folate:26,ca:9,fe:0.3,mg:27,ph:252,k:384,na:50,zn:0.4,se:36.5},
-  {name:"تونة (معلبة في الماء)",en:"Tuna, canned in water",cat:"أسماك",kcal:116,protein:26.0,fat:1.0,carbs:0,sugars:0,fiber:0,water:72.0,sat:0.2,trans:0,chol:30,vA:5,vC:0,vD:1.7,vE:0.4,vK:0,b1:0.03,b2:0.07,b3:10.0,b6:0.3,b12:2.5,folate:4,ca:12,fe:1.0,mg:27,ph:180,k:240,na:250,zn:0.7,se:80},
-  {name:"ماكريل (مطبوخ)",en:"Mackerel, cooked",cat:"أسماك",kcal:262,protein:24.0,fat:18.0,carbs:0,sugars:0,fiber:0,water:58.0,sat:4.2,trans:0,chol:75,vA:50,vC:0.4,vD:11.6,vE:2.0,vK:5.0,b1:0.18,b2:0.35,b3:8.0,b6:0.6,b12:8.7,folate:4,ca:15,fe:1.5,mg:85,ph:230,k:400,na:90,zn:1.0,se:45},
-  {name:"سردين (معلب في الزيت)",en:"Sardines, canned in oil",cat:"أسماك",kcal:208,protein:25.0,fat:11.0,carbs:0,sugars:0,fiber:0,water:60.0,sat:2.5,trans:0,chol:142,vA:32,vC:0,vD:4.8,vE:2.0,vK:2.5,b1:0.08,b2:0.2,b3:5.0,b6:0.2,b12:8.9,folate:10,ca:382,fe:2.9,mg:39,ph:490,k:397,na:307,zn:1.3,se:52},
-  {name:"بلطي (مطبوخ)",en:"Tilapia, cooked",cat:"أسماك",kcal:128,protein:26.0,fat:2.7,carbs:0,sugars:0,fiber:0,water:71.0,sat:0.9,trans:0,chol:57,vA:0,vC:0,vD:3.1,vE:0.5,vK:0.3,b1:0.05,b2:0.07,b3:4.5,b6:0.3,b12:1.9,folate:6,ca:14,fe:0.7,mg:30,ph:200,k:300,na:55,zn:0.4,se:54},
-  {name:"سمك القد (مطبوخ)",en:"Cod, cooked",cat:"أسماك",kcal:105,protein:23.0,fat:0.9,carbs:0,sugars:0,fiber:0,water:76.0,sat:0.2,trans:0,chol:55,vA:12,vC:1.0,vD:0.9,vE:0.8,vK:0.1,b1:0.08,b2:0.07,b3:2.5,b6:0.25,b12:0.9,folate:7,ca:16,fe:0.3,mg:32,ph:200,k:400,na:78,zn:0.5,se:33},
-  {name:"روبيان (مطبوخ)",en:"Shrimp, cooked",cat:"أسماك",kcal:99,protein:24.0,fat:0.3,carbs:0.2,sugars:0,fiber:0,water:75.0,sat:0.1,trans:0,chol:189,vA:54,vC:0,vD:0.1,vE:1.3,vK:0.3,b1:0.02,b2:0.02,b3:2.5,b6:0.1,b12:1.4,folate:19,ca:70,fe:0.5,mg:39,ph:200,k:260,na:110,zn:1.6,se:38},
-
-  /* ===== بقوليات ===== */
-  {name:"عدس (جاف، نيء)",en:"Lentils, raw",cat:"بقوليات",kcal:352,protein:25.0,fat:1.1,carbs:60.0,sugars:2.0,fiber:11.0,water:10.0,sat:0.2,trans:0,chol:0,vA:2,vC:4.5,vD:0,vE:0.5,vK:5.0,b1:0.87,b2:0.22,b3:2.6,b6:0.54,b12:0,folate:479,ca:35,fe:6.5,mg:47,ph:380,k:955,na:6,zn:3.3,se:3},
-  {name:"عدس (مطبوخ)",en:"Lentils, cooked",cat:"بقوليات",kcal:116,protein:9.0,fat:0.4,carbs:20.0,sugars:1.8,fiber:8.0,water:70.0,sat:0.1,trans:0,chol:0,vA:0,vC:1.5,vD:0,vE:0.1,vK:1.7,b1:0.17,b2:0.07,b3:1.1,b6:0.18,b12:0,folate:181,ca:19,fe:3.3,mg:36,ph:180,k:369,na:2,zn:1.3,se:3},
-  {name:"حمص (جاف، نيء)",en:"Chickpeas, raw",cat:"بقوليات",kcal:378,protein:20.5,fat:6.0,carbs:63.0,sugars:10.0,fiber:12.0,water:8.0,sat:0.6,trans:0,chol:0,vA:3,vC:4.0,vD:0,vE:0.8,vK:9.0,b1:0.48,b2:0.21,b3:1.5,b6:0.5,b12:0,folate:557,ca:105,fe:6.2,mg:79,ph:366,k:875,na:24,zn:2.8,se:8},
-  {name:"حمص (مطبوخ)",en:"Chickpeas, cooked",cat:"بقوليات",kcal:164,protein:8.9,fat:2.6,carbs:27.0,sugars:4.8,fiber:7.6,water:60.0,sat:0.3,trans:0,chol:0,vA:1,vC:1.3,vD:0,vE:0.4,vK:4.0,b1:0.12,b2:0.06,b3:0.5,b6:0.14,b12:0,folate:172,ca:49,fe:2.9,mg:48,ph:168,k:291,na:7,zn:1.5,se:4},
-  {name:"فاصوليا حمراء (جافة، نيئة)",en:"Kidney beans, raw",cat:"بقوليات",kcal:333,protein:23.6,fat:0.8,carbs:60.0,sugars:2.0,fiber:24.9,water:11.0,sat:0.1,trans:0,chol:0,vA:0,vC:4.5,vD:0,vE:0.2,vK:8.0,b1:0.5,b2:0.2,b3:2.0,b6:0.4,b12:0,folate:394,ca:143,fe:8.2,mg:140,ph:407,k:1406,na:24,zn:2.8,se:3},
-  {name:"فاصوليا بيضاء (جافة، نيئة)",en:"White beans, raw",cat:"بقوليات",kcal:336,protein:23.0,fat:1.5,carbs:60.0,sugars:2.0,fiber:24.0,water:11.0,sat:0.4,trans:0,chol:0,vA:0,vC:0,vD:0,vE:0.2,vK:5.0,b1:0.44,b2:0.2,b3:1.5,b6:0.4,b12:0,folate:388,ca:240,fe:10.4,mg:190,ph:301,k:1795,na:16,zn:3.7,se:5},
-  {name:"فول (جاف، نيء)",en:"Fava beans, raw",cat:"بقوليات",kcal:341,protein:26.0,fat:1.5,carbs:58.0,sugars:5.0,fiber:25.0,water:11.0,sat:0.3,trans:0,chol:0,vA:3,vC:1.4,vD:0,vE:0.1,vK:9.0,b1:0.55,b2:0.33,b3:2.8,b6:0.37,b12:0,folate:423,ca:103,fe:6.7,mg:192,ph:421,k:1062,na:13,zn:3.1,se:8},
-  {name:"بازلاء (جافة، نيئة)",en:"Peas, dry, raw",cat:"بقوليات",kcal:341,protein:24.0,fat:1.2,carbs:60.0,sugars:8.0,fiber:25.0,water:11.0,sat:0.2,trans:0,chol:0,vA:9,vC:4.0,vD:0,vE:0.2,vK:5.0,b1:0.75,b2:0.2,b3:3.0,b6:0.2,b12:0,folate:274,ca:56,fe:4.8,mg:108,ph:366,k:981,na:15,zn:3.0,se:2},
-  {name:"فول صويا (جاف، نيء)",en:"Soybeans, raw",cat:"بقوليات",kcal:446,protein:36.5,fat:20.0,carbs:30.0,sugars:7.0,fiber:9.3,water:8.5,sat:2.9,trans:0,chol:0,vA:0,vC:6.0,vD:0,vE:0.85,vK:47,b1:0.87,b2:0.87,b3:1.6,b6:0.38,b12:0,folate:375,ca:277,fe:15.7,mg:280,ph:704,k:1797,na:2,zn:4.9,se:18},
-
-  /* ===== حبوب ===== */
-  {name:"أرز أبيض (خام)",en:"Rice, white, raw",cat:"حبوب",kcal:365,protein:7.1,fat:0.7,carbs:80.0,sugars:0.1,fiber:1.3,water:11.6,sat:0.2,trans:0,chol:0,vA:0,vC:0,vD:0,vE:0.1,vK:0.1,b1:0.07,b2:0.05,b3:1.6,b6:0.16,b12:0,folate:8,ca:28,fe:0.8,mg:25,ph:115,k:115,na:5,zn:1.1,se:15},
-  {name:"أرز بني (خام)",en:"Rice, brown, raw",cat:"حبوب",kcal:370,protein:7.9,fat:2.9,carbs:77.2,sugars:0.9,fiber:3.5,water:10.4,sat:0.6,trans:0,chol:0,vA:0,vC:0,vD:0,vE:1.0,vK:1.9,b1:0.4,b2:0.09,b3:5.0,b6:0.5,b12:0,folate:20,ca:9,fe:1.5,mg:116,ph:311,k:250,na:5,zn:2.0,se:17},
-  {name:"أرز أبيض (مطبوخ)",en:"Rice, white, cooked",cat:"حبوب",kcal:130,protein:2.7,fat:0.3,carbs:28.0,sugars:0.1,fiber:0.4,water:68.0,sat:0.1,trans:0,chol:0,vA:0,vC:0,vD:0,vE:0,vK:0,b1:0.02,b2:0.01,b3:0.4,b6:0.05,b12:0,folate:3,ca:10,fe:0.2,mg:12,ph:43,k:35,na:1,zn:0.5,se:7.5},
-  {name:"قمح (حبوب كاملة)",en:"Wheat, whole grain",cat:"حبوب",kcal:326,protein:12.4,fat:2.2,carbs:58.7,sugars:0.4,fiber:12.2,water:11.0,sat:0.4,trans:0,chol:0,vA:0,vC:0,vD:0,vE:1.0,vK:1.9,b1:0.4,b2:0.15,b3:5.7,b6:0.3,b12:0,folate:44,ca:34,fe:3.5,mg:140,ph:360,k:405,na:2,zn:2.6,se:70},
-  {name:"شوفان (حبوب)",en:"Oats",cat:"حبوب",kcal:389,protein:16.9,fat:6.9,carbs:66.3,sugars:1.0,fiber:10.6,water:8.2,sat:1.2,trans:0,chol:0,vA:0,vC:0,vD:0,vE:0.7,vK:2.0,b1:0.76,b2:0.14,b3:1.0,b6:0.12,b12:0,folate:56,ca:54,fe:4.7,mg:177,ph:523,k:429,na:2,zn:4.0,se:28},
-  {name:"ذرة صفراء (حبوب)",en:"Maize, yellow",cat:"حب
+  // لحوم
+  {name:"لحم بقر (دهن متوسط، نيء)",en:"Beef, ground, raw",cat:"لحوم",kcal:254,protein:17.2,fat:20.0,carbs:0,sugars:0,fiber:0,water:62.0},
+  {name:"لحم بقر (صافي، مطبوخ)",en:"Beef, lean, cooked",cat:"لحوم",kcal:250,protein:26.0,fat:15.0,carbs:0,sugars:0,fiber:0,water:58.0},
+  {name:"لحم غنم (دهن متوسط، نيء)",en:"Lamb, raw",cat:"لحوم",kcal:294,protein:16.5,fat:25.0,carbs:0,sugars:0,fiber:0,water:58.0},
+  {name:"لحم غنم (مطبوخ)",en:"Lamb, cooked",cat:"لحوم",kcal:258,protein:25.0,fat:17.0,carbs:0,sugars:0,fiber:0,water:57.0},
+  {name:"لحم خنزير (دهن متوسط، نيء)",en:"Pork, raw",cat:"لحوم",kcal:242,protein:21.0,fat:17.0,carbs:0,sugars:0,fiber:0,water:61.0},
+  {name:"لحم عجل (نيء)",en:"Veal, raw",cat:"لحوم",kcal:172,protein:20.0,fat:10.0,carbs:0,sugars:0,fiber:0,water:69.0},
+  // دواجن
+  {name:"دجاج (صدر، جلد بدون، مطبوخ)",en:"Chicken, breast, skinless, cooked",cat:"دواجن",kcal:165,protein:31.0,fat:3.6,carbs:0,sugars:0,fiber:0,water:65.0},
+  {name:"دجاج (فخذ، جلد بدون، مطبوخ)",en:"Chicken, thigh, skinless, cooked",cat:"دواجن",kcal:209,protein:26.0,fat:11.0,carbs:0,sugars:0,fiber:0,water:62.0},
+  {name:"ديك رومي (صدر، مطبوخ)",en:"Turkey, breast, cooked",cat:"دواجن",kcal:135,protein:30.0,fat:1.0,carbs:0,sugars:0,fiber:0,water:68.0},
+  {name:"بط (لحم، مطبوخ)",en:"Duck, meat, cooked",cat:"دواجن",kcal:337,protein:19.0,fat:28.0,carbs:0,sugars:0,fiber:0,water:52.0},
+  // أسماك
+  {name:"سلمون (أطلسي، مطبوخ)",en:"Salmon, Atlantic, cooked",cat:"أسماك",kcal:206,protein:22.0,fat:12.0,carbs:0,sugars:0,fiber:0,water:64.0,
+    keywords:["سلمون","salmon"],
+    extras:[
+      {label:"أوميغا-3 (EPA+DHA)",value:"2.2 g",note:"مفيد للقلب والدماغ"},
+      {label:"فيتامين D",value:"13 µg",note:"65% من الاحتياج"},
+      {label:"فيتامين B12",value:"3.2 µg",note:"133% من الاحتياج"},
+      {label:"سيلينيوم",value:"36 µg",note:"65% من الاحتياج"}
+    ]},
+  {name:"تونة (معلبة في الماء)",en:"Tuna, canned in water",cat:"أسماك",kcal:116,protein:26.0,fat:1.0,carbs:0,sugars:0,fiber:0,water:72.0},
+  {name:"ماكريل (مطبوخ)",en:"Mackerel, cooked",cat:"أسماك",kcal:262,protein:24.0,fat:18.0,carbs:0,sugars:0,fiber:0,water:58.0},
+  {name:"سردين (معلب في الزيت)",en:"Sardines, canned in oil",cat:"أسماك",kcal:208,protein:25.0,fat:11.0,carbs:0,sugars:0,fiber:0,water:60.0},
+  {name:"بلطي (مطبوخ)",en:"Tilapia, cooked",cat:"أسماك",kcal:128,protein:26.0,fat:2.7,carbs:0,sugars:0,fiber:0,water:71.0},
+  {name:"سمك القد (مطبوخ)",en:"Cod, cooked",cat:"أسماك",kcal:105,protein:23.0,fat:0.9,carbs:0,sugars:0,fiber:0,water:76.0},
+  {name:"روبيان (مطبوخ)",en:"Shrimp, cooked",cat:"أسماك",kcal:99,protein:24.0,fat:0.3,carbs:0.2,sugars:0,fiber:0,water:75.0},
+  // بقوليات
+  {name:"عدس (جاف، نيء)",en:"Lentils, raw",cat:"بقوليات",kcal:352,protein:25.0,fat:1.1,carbs:60.0,sugars:2.0,fiber:11.0,water:10.0},
+  {name:"عدس (مطبوخ)",en:"Lentils, cooked",cat:"بقوليات",kcal:116,protein:9.0,fat:0.4,carbs:20.0,sugars:1.8,fiber:8.0,water:70.0},
+  {name:"حمص (جاف، نيء)",en:"Chickpeas, raw",cat:"بقوليات",kcal:378,protein:20.5,fat:6.0,carbs:63.0,sugars:10.0,fiber:12.0,water:8.0},
+  {name:"حمص (مطبوخ)",en:"Chickpeas, cooked",cat:"بقوليات",kcal:164,protein:8.9,fat:2.6,carbs:27.0,sugars:4.8,fiber:7.6,water:60.0},
+  {name:"فاصوليا حمراء (جافة، نيئة)",en:"Kidney beans, raw",cat:"بقوليات",kcal:333,protein:23.6,fat:0.8,carbs:60.0,sugars:2.0,fiber:24.9,water:11.0},
+  {name:"فاصوليا بيضاء (جافة، نيئة)",en:"White beans, raw",cat:"بقوليات",kcal:336,protein:23.0,fat:1.5,carbs:60.0,sugars:2.0,fiber:24.0,water:11.0},
+  {name:"فول (جاف، نيء)",en:"Fava beans, raw",cat:"بقوليات",kcal:341,protein:26.0,fat:1.5,carbs:58.0,sugars:5.0,fiber:25.0,water:11.0},
+  {name:"بازلاء (جافة، نيئة)",en:"Peas, dry, raw",cat:"بقوليات",kcal:341,protein:24.0,fat:1.2,carbs:60.0,sugars:8.0,fiber:25.0,water:11.0},
+  {name:"فول صويا (جاف، نيء)",en:"Soybeans, raw",cat:"بقوليات",kcal:446,protein:36.5,fat:20.0,carbs:30.0,sugars:7.0,fiber:9.3,water:8.5},
+  // حبوب
+  {name:"أرز أبيض (خام)",en:"Rice, white, raw",cat:"حبوب",kcal:365,protein:7.1,fat:0.7,carbs:80.0,sugars:0.1,fiber:1.3,water:11.6},
+  {name:"أرز بني (خام)",en:"Rice, brown, raw",cat:"حبوب",kcal:370,protein:7.9,fat:2.9,carbs:77.2,sugars:0.9,fiber:3.5,water:10.4},
+  {name:"أرز أبيض (مطبوخ)",en:"Rice, white, cooked",cat:"حبوب",kcal:130,protein:2.7,fat:0.3,carbs:28.0,sugars:0.1,fiber:0.4,water:68.0},
+  {name:"قمح (حبوب كاملة)",en:"Wheat, whole grain",cat:"حبوب",kcal:326,protein:12.4,fat:2.2,carbs:58.7,sugars:0.4,fiber:12.2,water:11.0},
+  {name:"شوفان (حبوب)",en:"Oats",cat:"حبوب",kcal:389,protein:16.9,fat:6.9,carbs:66.3,sugars:1.0,fiber:10.6,water:8.2,
+    keywords:["شوفان","oats"],
+    extras:[
+      {label:"بيتا غلوكان",value:"4-5 g",note:"ألياف تخفض الكوليسترول"},
+      {label:"حديد",value:"4.7 mg",note:"26% من الاحتياج"},
+      {label:"مغنيسيوم",value:"177 mg",note:"44% من الاحتياج"},
+      {label:"زنك",value:"4 mg",note:"36% من الاحتياج"}
+    ]},
+  {name:"ذرة صفراء (حبوب)",en:"Maize, yellow",cat:"حبوب",kcal:365,protein:9.4,fat:4.7,carbs:74.3,sugars:0.6,fiber:7.3,water:10.4},
+  {name:"شعير (حبوب)",en:"Barley, pearled",cat:"حبوب",kcal:352,protein:9.9,fat:1.2,carbs:77.7,sugars:0.8,fiber:15.6,water:10.0},
+  {name:"برغل (خام)",en:"Bulgur, dry",cat:"حبوب",kcal:342,protein:12.3,fat:1.3,carbs:75.9,sugars:0.4,fiber:12.5,water:9.0},
+  {name:"كينوا (خام)",en:"Quinoa, uncooked",cat:"حبوب",kcal:368,protein:14.1,fat:6.1,carbs:64.2,sugars:4.6,fiber:7.0,water:13.3},
+  {name:"طحين أبيض (متعدد الأغراض)",en:"Flour, white, all-purpose",cat:"حبوب",kcal:364,protein:10.3,fat:1.0,carbs:76.3,sugars:0.3,fiber:2.7,water:11.0},
+  // خضروات
+  {name:"بطاطس (نيئة)",en:"Potatoes, raw",cat:"خضروات",kcal:80,protein:1.8,fat:0.25,carbs:16.8,sugars:1.5,fiber:1.3,water:79.0},
+  {name:"بطاطا حلوة (نيئة)",en:"Sweet potatoes, raw",cat:"خضروات",kcal:79,protein:2.0,fat:0.2,carbs:17.3,sugars:2.6,fiber:4.6,water:63.3},
+  {name:"جزر (نيء)",en:"Carrot, raw",cat:"خضروات",kcal:41,protein:0.93,fat:0.24,carbs:9.58,sugars:4.74,fiber:2.8,water:88.3},
+  {name:"بصل (نيء)",en:"Onions, raw",cat:"خضروات",kcal:40,protein:1.1,fat:0.1,carbs:9.34,sugars:4.24,fiber:1.7,water:89.1},
+  {name:"طماطم (نيئة)",en:"Tomatoes, raw",cat:"خضروات",kcal:18,protein:0.88,fat:0.2,carbs:3.89,sugars:2.63,fiber:1.2,water:94.5},
+  {name:"بروكلي (نيء)",en:"Broccoli, raw",cat:"خضروات",kcal:33,protein:3.1,fat:0.5,carbs:4.1,sugars:1.7,fiber:2.7,water:89.3},
+  {name:"سبانخ (نيئة)",en:"Spinach, raw",cat:"خضروات",kcal:23,protein:2.9,fat:0.4,carbs:3.6,sugars:0.4,fiber:2.2,water:91.4},
+  {name:"فاصوليا خضراء (نيئة)",en:"Green beans, raw",cat:"خضروات",kcal:31,protein:1.8,fat:0.2,carbs:7.0,sugars:3.3,fiber:3.4,water:90.4},
+  {name:"بازلاء خضراء (نيئة)",en:"Peas, green, raw",cat:"خضروات",kcal:81,protein:5.4,fat:0.4,carbs:14.5,sugars:5.7,fiber:5.7,water:78.9},
+  {name:"فلفل أخضر (نيء)",en:"Peppers, green, raw",cat:"خضروات",kcal:20,protein:0.86,fat:0.17,carbs:4.64,sugars:2.4,fiber:1.7,water:93.9},
+  {name:"خيار (نيء)",en:"Cucumber, raw",cat:"خضروات",kcal:15,protein:0.65,fat:0.11,carbs:3.63,sugars:1.67,fiber:0.5,water:95.2},
+  {name:"باذنجان (نيء)",en:"Eggplant, raw",cat:"خضروات",kcal:25,protein:0.98,fat:0.18,carbs:5.88,sugars:3.53,fiber:3.0,water:92.0},
+  {name:"كرنب (نيء)",en:"Cabbage, raw",cat:"خضروات",kcal:22,protein:1.3,fat:0.1,carbs:4.3,sugars:2.5,fiber:1.6,water:92.2},
+  {name:"قرنبيط (نيء)",en:"Cauliflower, raw",cat:"خضروات",kcal:25,protein:1.98,fat:0.1,carbs:5.3,sugars:2.4,fiber:2.5,water:92.1},
+  {name:"كرفس (نيء)",en:"Celery, raw",cat:"خضروات",kcal:16,protein:0.69,fat:0.17,carbs:2.97,sugars:1.83,fiber:1.6,water:95.4},
+  {name:"ثوم (نيء)",en:"Garlic, raw",cat:"خضروات",kcal:149,protein:6.36,fat:0.5,carbs:33.06,sugars:1.0,fiber:2.1,water:58.6},
+  {name:"بنجر (نيء)",en:"Beetroot, raw",cat:"خضروات",kcal:43,protein:1.6,fat:0.17,carbs:9.6,sugars:6.76,fiber:2.8,water:87.6},
+  {name:"كوسة (نيئة)",en:"Zucchini, raw",cat:"خضروات",kcal:17,protein:1.2,fat:0.3,carbs:3.1,sugars:2.5,fiber:1.0,water:94.8},
+  {name:"بامية (نيئة)",en:"Okra, raw",cat:"خضروات",kcal:33,protein:1.9,fat:0.2,carbs:7.5,sugars:1.5,fiber:3.2,water:89.6},
+  // فواكه
+  {name:"تفاح (نيء)",en:"Apple, raw",cat:"فواكه",kcal:52,protein:0.26,fat:0.17,carbs:13.8,sugars:10.4,fiber:2.4,water:85.6},
+  {name:"موز (نيء)",en:"Banana, raw",cat:"فواكه",kcal:89,protein:1.1,fat:0.33,carbs:22.8,sugars:12.2,fiber:2.6,water:74.9},
+  {name:"برتقال (نيء)",en:"Orange, raw",cat:"فواكه",kcal:47,protein:0.94,fat:0.12,carbs:11.8,sugars:9.4,fiber:2.4,water:86.8},
+  {name:"عنب (نيء)",en:"Grapes, raw",cat:"فواكه",kcal:69,protein:0.72,fat:0.16,carbs:18.1,sugars:15.5,fiber:0.9,water:80.5},
+  {name:"فراولة (نيئة)",en:"Strawberries, raw",cat:"فواكه",kcal:32,protein:0.67,fat:0.3,carbs:7.7,sugars:4.9,fiber:2.0,water:91.0},
+  {name:"مانجو (نيء)",en:"Mango, raw",cat:"فواكه",kcal:60,protein:0.82,fat:0.38,carbs:15.0,sugars:13.7,fiber:1.6,water:83.5},
+  {name:"أناناس (نيء)",en:"Pineapple, raw",cat:"فواكه",kcal:50,protein:0.54,fat:0.12,carbs:13.1,sugars:9.9,fiber:1.4,water:86.0},
+  {name:"بطيخ (نيء)",en:"Watermelon, raw",cat:"فواكه",kcal:30,protein:0.61,fat:0.15,carbs:7.6,sugars:6.2,fiber:0.4,water:91.4},
+  {name:"كمثرى (نيئة)",en:"Pear, raw",cat:"فواكه",kcal:57,protein:0.36,fat:0.14,carbs:15.2,sugars:9.8,fiber:3.1,water:84.0},
+  {name:"خوخ (نيء)",en:"Peach, raw",cat:"فواكه",kcal:39,protein:0.91,fat:0.25,carbs:9.5,sugars:8.4,fiber:1.5,water:88.9},
+  {name:"أفوكادو (نيء)",en:"Avocado, raw",cat:"فواكه",kcal:160,protein:2.0,fat:14.7,carbs:8.5,sugars:0.7,fiber:6.7,water:73.2,
+    keywords:["أفوكادو","avocado"],
+    extras:[
+      {label:"بوتاسيوم",value:"485 mg",note:"10% من الاحتياج"},
+      {label:"فيتامين K",value:"21 µg",note:"18% من الاحتياج"},
+      {label:"فولات",value:"81 µg",note:"20% من الاحتياج"},
+      {label:"دهون صحية أحادية",value:"9.8 g",note:"مفيدة للقلب"}
+    ]},
+  {name:"رمان (نيء)",en:"Pomegranate
